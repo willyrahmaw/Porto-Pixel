@@ -43,16 +43,24 @@
         <div class="marquee-track-slow flex items-center gap-12 sm:gap-16 text-zinc-500 dark:text-zinc-400">
           <div class="flex items-center gap-12 sm:gap-16 shrink-0">
             @foreach($clients as $client)
-              <div class="flex items-center gap-3 hover:text-zinc-950 dark:hover:text-white transition">
-                <i class="{{ $client->icon_class }} text-2xl text-rose-500"></i>
+              <div class="flex items-center gap-3 hover:text-zinc-950 transition">
+                @if($client->logo_path)
+                  <img src="{{ asset('storage/' . $client->logo_path) }}" alt="{{ $client->name }}" class="h-8 sm:h-9 w-auto object-contain" />
+                @else
+                  <i class="{{ $client->icon_class }} text-2xl text-rose-500"></i>
+                @endif
                 <span class="font-display text-xl sm:text-2xl uppercase tracking-wider whitespace-nowrap">{{ $client->name }}</span>
               </div>
             @endforeach
           </div>
           <div class="flex items-center gap-12 sm:gap-16 shrink-0" aria-hidden="true">
             @foreach($clients as $client)
-              <div class="flex items-center gap-3 hover:text-zinc-950 dark:hover:text-white transition">
-                <i class="{{ $client->icon_class }} text-2xl text-rose-500"></i>
+              <div class="flex items-center gap-3 hover:text-zinc-950 transition">
+                @if($client->logo_path)
+                  <img src="{{ asset('storage/' . $client->logo_path) }}" alt="{{ $client->name }}" class="h-8 sm:h-9 w-auto object-contain" />
+                @else
+                  <i class="{{ $client->icon_class }} text-2xl text-rose-500"></i>
+                @endif
                 <span class="font-display text-xl sm:text-2xl uppercase tracking-wider whitespace-nowrap">{{ $client->name }}</span>
               </div>
             @endforeach

@@ -9,6 +9,7 @@ class Client extends Model
     protected $fillable = [
         'name',
         'icon_class',
+        'logo_path',
         'sort_order',
         'is_active',
     ];
