@@ -41,6 +41,11 @@
 
       <form method="POST" action="{{ route('testimoni.store.public') }}" class="pixel-card relative rounded-2xl bg-white p-7 sm:p-10 space-y-5">
         @csrf
+        <input type="hidden" name="form_token" value="{{ $formToken }}" />
+        <div class="hidden" aria-hidden="true">
+          <label for="website_url">Website</label>
+          <input id="website_url" type="text" name="website_url" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="pb-4 border-b border-zinc-100">
           <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-rose-600">// Testimoni Klien</span>
           <h1 class="font-display text-4xl sm:text-5xl uppercase tracking-tight text-zinc-950 leading-[0.95] mt-1">

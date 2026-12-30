@@ -6,7 +6,9 @@ use App\Models\Client;
 use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\View\View;
+use Throwable;
 
 class ClientController extends Controller
 {
@@ -27,11 +29,33 @@ class ClientController extends Controller
 
     public function createTestimonial(): View
     {
-        return view('pages.kirim-testimoni');
+        return view('pages.kirim-testimoni', [
+            'formToken' => Crypt::encryptString((string) now()->timestamp),
+        ]);
     }
 
     public function storeTestimonial(Request $request): RedirectResponse
     {
+        // 1. Honeypot check: bots often auto-fill hidden fields
+        if ($request->filled('website_url')) {
+            return redirect()->route('testimoni.create.public')
+                ->with('testimonial_error', 'Permintaan terdeteksi sebagai spam otomatis.');
+        }
+
+        // 2. Minimum human fill time check (>= 2 seconds since form rendered)
+        try {
+            $startedAt = (int) Crypt::decryptString((string) $request->input('form_token'));
+            if (now()->timestamp - $startedAt < 2) {
+                return redirect()->route('testimoni.create.public')
+                    ->withInput()
+                    ->with('testimonial_error', 'Pengiriman terlalu cepat. Silakan isi form secara wajar.');
+            }
+        } catch (Throwable) {
+            return redirect()->route('testimoni.create.public')
+                ->withInput()
+                ->with('testimonial_error', 'Token form tidak valid. Silakan muat ulang halaman.');
+        }
+
         $data = $request->validate([
             'client_name' => ['required', 'string', 'max:120'],
             'role' => ['required', 'string', 'max:100'],
