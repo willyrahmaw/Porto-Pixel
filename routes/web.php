@@ -40,6 +40,9 @@ Route::get('/keahlian', [SkillController::class, 'index'])->name('keahlian');
 Route::get('/jasa', [ServiceController::class, 'index'])->name('jasa');
 Route::get('/cara-kerja', [WorkflowController::class, 'index'])->name('cara-kerja');
 Route::get('/klien', [ClientController::class, 'index'])->name('klien');
+Route::post('/testimoni', [ClientController::class, 'storeTestimonial'])
+    ->middleware('throttle:1,1')
+    ->name('testimoni.store.public');
 Route::get('/kontak', [ContactController::class, 'index'])->name('kontak');
 
 // Admin Auth Routes

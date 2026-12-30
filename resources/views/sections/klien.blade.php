@@ -105,9 +105,17 @@
         </div>
 
         <!-- Slider Controls & Dots -->
-        <div class="flex items-center justify-between gap-4 mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
           <div id="testi-dots" class="flex items-center gap-2"></div>
           <div class="flex items-center gap-2.5">
+            <button
+              id="toggle-public-testi-form"
+              type="button"
+              onclick="document.getElementById('public-testi-form-wrap').classList.toggle('hidden')"
+              class="px-4 h-11 rounded-xl bg-zinc-950 hover:bg-rose-600 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0_0_rgba(9,9,11,0.18)] transition"
+            >
+              <i class="fa-solid fa-pen-to-square mr-1.5"></i>Kirim Testimoni
+            </button>
             <button
               id="testi-prev"
               type="button"
@@ -125,6 +133,73 @@
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>
           </div>
+        </div>
+
+        @if(session('testimonial_status'))
+          <div class="mt-6 px-5 py-3.5 rounded-xl bg-emerald-500 text-white font-mono text-xs font-bold shadow-[4px_4px_0_0_rgba(16,185,129,0.3)]">
+            <i class="fa-solid fa-check mr-2"></i>{{ session('testimonial_status') }}
+          </div>
+        @endif
+
+        @if(session('testimonial_error'))
+          <div class="mt-6 px-5 py-3.5 rounded-xl bg-rose-600 text-white font-mono text-xs font-bold shadow-[4px_4px_0_0_rgba(225,29,72,0.3)]">
+            <i class="fa-solid fa-triangle-exclamation mr-2"></i>{{ session('testimonial_error') }}
+          </div>
+        @endif
+
+        <!-- PUBLIC TESTIMONIAL SUBMISSION FORM (THROTTLED 1x / MINUTE) -->
+        <div id="public-testi-form-wrap" class="{{ ($errors->hasAny(['client_name', 'role', 'company', 'rating', 'quote']) || session('testimonial_error')) ? '' : 'hidden' }} mt-8">
+          <form method="POST" action="{{ route('testimoni.store.public') }}" class="pixel-card relative rounded-2xl bg-white p-6 sm:p-8 space-y-4">
+            @csrf
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-100">
+              <div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-rose-600">// Form Publik Testimoni</span>
+                <h3 class="font-display text-2xl uppercase text-zinc-950">BAGIKAN PENGALAMAN ANDA</h3>
+              </div>
+              <span class="font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-600">
+                Limit: 1x Request / Menit
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] font-bold uppercase mb-1">Nama Anda</label>
+                <input type="text" name="client_name" value="{{ old('client_name') }}" required placeholder="Budi Santoso" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] font-bold uppercase mb-1">Jabatan</label>
+                <input type="text" name="role" value="{{ old('role') }}" required placeholder="Owner / Manager" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] font-bold uppercase mb-1">Bisnis / Instansi</label>
+                <input type="text" name="company" value="{{ old('company') }}" required placeholder="Nama Usaha" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] font-bold uppercase mb-1">Rating</label>
+                <select name="rating" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm">
+                  @for($r = 5; $r >= 1; $r--)
+                    <option value="{{ $r }}" @selected((int) old('rating', 5) === $r)>{{ $r }} Bintang</option>
+                  @endfor
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] font-bold uppercase mb-1">Testimoni Anda</label>
+              <textarea name="quote" rows="3" required placeholder="Ceritakan pengalaman bekerja sama..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm">{{ old('quote') }}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <label class="inline-flex items-center gap-2 text-xs font-bold uppercase text-zinc-700 cursor-pointer">
+                <input type="checkbox" name="is_anonymous" value="1" @checked(old('is_anonymous')) />
+                <span>Tampilkan sebagai Klien Anonim</span>
+              </label>
+
+              <button type="submit" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-wider shadow-[4px_4px_0_0_rgba(225,29,72,0.35)] transition">
+                Kirim Testimoni &rarr;
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
