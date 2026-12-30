@@ -588,4 +588,82 @@ document.addEventListener('DOMContentLoaded', () => {
       footerWordmark.style.setProperty('--fy', `${(e.clientY - rect.top).toFixed(1)}px`);
     });
   }
+
+  // =========================================================================
+  // CLIENT TESTIMONIALS SLIDER (#testimonial-slider)
+  // =========================================================================
+  const testiSlider = document.getElementById('testimonial-slider');
+  const testiPrev = document.getElementById('testi-prev');
+  const testiNext = document.getElementById('testi-next');
+  const testiDots = document.getElementById('testi-dots');
+
+  if (testiSlider) {
+    const slides = Array.from(testiSlider.querySelectorAll('.testimonial-slide'));
+    let activeSlide = 0;
+
+    const getStepWidth = () => {
+      if (!slides.length) return testiSlider.clientWidth;
+      const gap = 24;
+      return slides[0].getBoundingClientRect().width + gap;
+    };
+
+    const renderDots = () => {
+      if (!testiDots) return;
+      testiDots.innerHTML = '';
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+        dot.className = idx === activeSlide
+          ? 'h-2.5 w-7 rounded-full bg-rose-600 transition-all'
+          : 'h-2.5 w-2.5 rounded-full bg-zinc-300 hover:bg-rose-400 transition-all';
+        dot.addEventListener('click', () => goToSlide(idx));
+        testiDots.appendChild(dot);
+      });
+    };
+
+    const goToSlide = (idx) => {
+      if (!slides.length) return;
+      activeSlide = (idx + slides.length) % slides.length;
+      testiSlider.scrollTo({
+        left: activeSlide * getStepWidth(),
+        behavior: 'smooth',
+      });
+      renderDots();
+    };
+
+    if (testiPrev) testiPrev.addEventListener('click', () => goToSlide(activeSlide - 1));
+    if (testiNext) testiNext.addEventListener('click', () => goToSlide(activeSlide + 1));
+
+    testiSlider.addEventListener('scroll', () => {
+      const step = Math.max(1, getStepWidth());
+      const current = Math.round(testiSlider.scrollLeft / step);
+      if (current !== activeSlide && current >= 0 && current < slides.length) {
+        activeSlide = current;
+        renderDots();
+      }
+    }, { passive: true });
+
+    let autoTimer = !prefersReducedMotion
+      ? setInterval(() => goToSlide(activeSlide + 1), 5000)
+      : null;
+
+    const pauseAuto = () => {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+    const resumeAuto = () => {
+      if (!autoTimer && !prefersReducedMotion) {
+        autoTimer = setInterval(() => goToSlide(activeSlide + 1), 5000);
+      }
+    };
+
+    testiSlider.addEventListener('mouseenter', pauseAuto);
+    testiSlider.addEventListener('mouseleave', resumeAuto);
+    testiSlider.addEventListener('touchstart', pauseAuto, { passive: true });
+
+    renderDots();
+  }
 });

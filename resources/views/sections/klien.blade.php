@@ -60,36 +60,65 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        @foreach($testimonials as $testimonial)
-          @php
-            $initials = collect(explode(' ', $testimonial->client_name))
-              ->map(fn($w) => strtoupper(substr($w, 0, 1)))
-              ->take(2)
-              ->implode('');
-          @endphp
-          <article class="spotlight-card pixel-card relative p-7 rounded-2xl bg-white dark:bg-zinc-900/90 border border-zinc-200/90 dark:border-zinc-800 flex flex-col justify-between reveal-on-scroll">
-            <div>
-              <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">
-                @for($i = 0; $i < $testimonial->rating; $i++)
-                  <i class="fa-solid fa-star"></i>
-                @endfor
-              </div>
-              <p class="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed mb-6">
-                &ldquo;{{ $testimonial->quote }}&rdquo;
-              </p>
-            </div>
-            <div class="flex items-center gap-3 pt-4 border-t border-zinc-100 dark:border-zinc-800">
-              <div class="w-10 h-10 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                {{ $initials }}
-              </div>
+      <!-- TESTIMONIAL SLIDER -->
+      <div class="relative reveal-on-scroll">
+        <div
+          id="testimonial-slider"
+          class="no-scrollbar flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3"
+        >
+          @foreach($testimonials as $testimonial)
+            @php
+              $initials = collect(explode(' ', $testimonial->client_name))
+                ->map(fn($w) => strtoupper(substr($w, 0, 1)))
+                ->take(2)
+                ->implode('');
+            @endphp
+            <article class="testimonial-slide spotlight-card pixel-card relative w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] shrink-0 snap-start p-7 rounded-2xl bg-white border border-zinc-200/90 flex flex-col justify-between">
               <div>
-                <p class="font-extrabold text-sm text-zinc-950 dark:text-white leading-tight">{{ $testimonial->client_name }}</p>
-                <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">{{ $testimonial->role }}, {{ $testimonial->company }}</p>
+                <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">
+                  @for($i = 0; $i < $testimonial->rating; $i++)
+                    <i class="fa-solid fa-star"></i>
+                  @endfor
+                </div>
+                <p class="text-sm sm:text-base text-zinc-700 leading-relaxed mb-6">
+                  &ldquo;{{ $testimonial->quote }}&rdquo;
+                </p>
               </div>
-            </div>
-          </article>
-        @endforeach
+              <div class="flex items-center gap-3 pt-4 border-t border-zinc-100">
+                <div class="w-10 h-10 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  {{ $initials }}
+                </div>
+                <div>
+                  <p class="font-extrabold text-sm text-zinc-950 leading-tight">{{ $testimonial->client_name }}</p>
+                  <p class="font-mono text-[11px] text-zinc-500">{{ $testimonial->role }}, {{ $testimonial->company }}</p>
+                </div>
+              </div>
+            </article>
+          @endforeach
+        </div>
+
+        <!-- Slider Controls & Dots -->
+        <div class="flex items-center justify-between gap-4 mt-6">
+          <div id="testi-dots" class="flex items-center gap-2"></div>
+          <div class="flex items-center gap-2.5">
+            <button
+              id="testi-prev"
+              type="button"
+              aria-label="Testimoni Sebelumnya"
+              class="w-11 h-11 rounded-xl bg-white border-2 border-zinc-950/15 text-zinc-900 hover:bg-rose-600 hover:text-white hover:border-rose-600 shadow-[3px_3px_0_0_rgba(9,9,11,0.12)] flex items-center justify-center transition"
+            >
+              <i class="fa-solid fa-arrow-left text-xs"></i>
+            </button>
+            <button
+              id="testi-next"
+              type="button"
+              aria-label="Testimoni Berikutnya"
+              class="w-11 h-11 rounded-xl bg-white border-2 border-zinc-950/15 text-zinc-900 hover:bg-rose-600 hover:text-white hover:border-rose-600 shadow-[3px_3px_0_0_rgba(9,9,11,0.12)] flex items-center justify-center transition"
+            >
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>

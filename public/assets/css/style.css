@@ -601,6 +601,15 @@ html.dark .pixel-card {
   pointer-events: none;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-orbital,
   .animate-spin-reverse,
