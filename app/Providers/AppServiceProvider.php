@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\SiteSetting;
+use App\Models\VisitorLog;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -38,7 +39,16 @@ class AppServiceProvider extends ServiceProvider
                 $settings = new SiteSetting();
             }
 
-            $view->with('siteSettings', $settings);
+            try {
+                $visitorSummary = Schema::hasTable('visitor_logs')
+                    ? VisitorLog::summary()
+                    : ['today_unique' => 0, 'total_unique' => 0, 'total_hits' => 0];
+            } catch (Throwable) {
+                $visitorSummary = ['today_unique' => 0, 'total_unique' => 0, 'total_hits' => 0];
+            }
+
+            $view->with('siteSettings', $settings)
+                ->with('visitorSummary', $visitorSummary);
         });
     }
 }

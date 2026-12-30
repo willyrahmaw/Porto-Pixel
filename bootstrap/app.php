@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\BlockMaliciousIps;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\TrackVisitors;
 use App\Models\BlockedIp;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(BlockMaliciousIps::class);
         $middleware->append(SecurityHeaders::class);
+        $middleware->append(TrackVisitors::class);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

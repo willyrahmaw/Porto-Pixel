@@ -74,6 +74,9 @@
         <a href="{{ route('admin.blocked-ips.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.blocked-ips.*') ? 'bg-rose-600 text-white' : 'text-zinc-400 hover:bg-white/5 hover:text-white' }} transition">
           <i class="fa-solid fa-ban w-4"></i><span>Keamanan IP</span>
         </a>
+        <a href="{{ route('admin.visitors.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.visitors.*') ? 'bg-rose-600 text-white' : 'text-zinc-400 hover:bg-white/5 hover:text-white' }} transition">
+          <i class="fa-solid fa-chart-line w-4"></i><span>Pengunjung</span>
+        </a>
       </nav>
     </div>
 

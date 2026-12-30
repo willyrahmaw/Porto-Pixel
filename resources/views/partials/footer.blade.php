@@ -54,10 +54,18 @@
 
       <!-- 2. ULTRA-CLEAN HORIZONTAL DOCK (LIVE CLOCK + NAV PILLS + SOCIALS) -->
       <div class="flex flex-col lg:flex-row items-center justify-between gap-6 pb-10 border-b border-zinc-900/10 dark:border-white/10">
-        <!-- Live WIB Clock -->
-        <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-zinc-900/10 dark:border-white/15 font-mono text-xs text-zinc-700 dark:text-zinc-300 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Indonesia (WIB) &bull; <strong id="footer-wib-clock" class="text-zinc-950 dark:text-white">--:--:--</strong></span>
+        <!-- Live WIB Clock + Visitor Counter -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 border border-zinc-900/10 font-mono text-xs text-zinc-700 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Indonesia (WIB) &bull; <strong id="footer-wib-clock" class="text-zinc-950">--:--:--</strong></span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/85 border border-zinc-900/10 font-mono text-xs text-zinc-700 shadow-sm" title="Total Pageviews: {{ number_format($visitorSummary['total_hits']) }}">
+            <i class="fa-solid fa-eye text-rose-600 text-[11px]"></i>
+            <span>Pengunjung: <strong class="text-zinc-950">{{ number_format($visitorSummary['total_unique']) }}</strong></span>
+            <span class="text-zinc-300">|</span>
+            <span>Hari Ini: <strong class="text-rose-600">{{ number_format($visitorSummary['today_unique']) }}</strong></span>
+          </div>
         </div>
 
         <!-- Clean Pill Nav (Direct Section Anchors) -->

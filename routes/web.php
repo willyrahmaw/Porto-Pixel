@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\SkillController as AdminSkillController;
 use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
+use App\Http\Controllers\Admin\VisitorController as AdminVisitorController;
 use App\Http\Controllers\Admin\WorkflowController as AdminWorkflowController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ContactController;
@@ -72,6 +73,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/keamanan-ip', [AdminBlockedIpController::class, 'index'])->name('blocked-ips.index');
     Route::post('/keamanan-ip', [AdminBlockedIpController::class, 'store'])->name('blocked-ips.store');
     Route::delete('/keamanan-ip/{blockedIp}', [AdminBlockedIpController::class, 'destroy'])->name('blocked-ips.destroy');
+
+    Route::get('/pengunjung', [AdminVisitorController::class, 'index'])->name('visitors.index');
 
     Route::get('/tentang', [AdminAboutController::class, 'edit'])->name('about.edit');
     Route::put('/tentang', [AdminAboutController::class, 'update'])->name('about.update');
