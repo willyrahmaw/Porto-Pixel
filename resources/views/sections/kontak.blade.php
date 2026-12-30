@@ -37,12 +37,12 @@
         <div class="p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div class="lg:col-span-7 text-left">
             <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-white leading-[0.95] mb-4">
-              MARI DISKUSIKAN
-              <span class="block text-rose-500">PROYEK ANDA.</span>
+              {{ tr('MARI DISKUSIKAN') }}
+              <span class="block text-rose-500">{{ tr('PROYEK ANDA.') }}</span>
             </h2>
 
             <p class="text-sm sm:text-base text-zinc-400 max-w-lg leading-relaxed mb-7">
-              Butuh website baru, maintenance rutin, perbaikan bug, atau pengembangan fitur? Langsung terhubung dengan saya melalui WhatsApp atau Email.
+              {{ tr('Butuh website baru, maintenance rutin, perbaikan bug, atau pengembangan fitur? Langsung terhubung dengan saya melalui WhatsApp atau Email.') }}
             </p>
 
             <div class="inline-flex items-center gap-3.5 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10">
@@ -75,7 +75,7 @@
                 </span>
                 <div class="text-left">
                   <span class="block font-display text-2xl uppercase tracking-wide leading-none">WhatsApp</span>
-                  <span class="block font-mono text-[11px] font-bold uppercase tracking-wider opacity-80 mt-1">Chat Langsung 1:1</span>
+                  <span class="block font-mono text-[11px] font-bold uppercase tracking-wider opacity-80 mt-1">{{ tr('Chat Langsung 1:1') }}</span>
                 </div>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
@@ -91,7 +91,7 @@
                 </span>
                 <div class="text-left">
                   <span class="block font-display text-2xl uppercase tracking-wide leading-none">Email</span>
-                  <span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-white/85 mt-1">Kirim Brief Proyek</span>
+                  <span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-white/85 mt-1">{{ tr('Kirim Brief Proyek') }}</span>
                 </div>
               </div>
               <i class="fa-solid fa-arrow-up-right-from-square text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>

@@ -16,20 +16,20 @@
         <div>
           <div class="inline-flex items-center gap-3 mb-4">
             <span class="w-8 h-[2px] bg-rose-600 rounded-full"></span>
-            <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600 dark:text-rose-400">
-              07 // Our Klien
+            <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600">
+              {{ tr('07 // Our Klien') }}
             </span>
           </div>
-          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 dark:text-white leading-[0.95]">
-            DIPERCAYA OLEH
-            <span class="text-rose-600 dark:text-rose-500">
-              KLIEN &amp; PARTNER.
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 leading-[0.95]">
+            {{ tr('DIPERCAYA OLEH') }}
+            <span class="text-rose-600">
+              {{ tr('KLIEN & PARTNER.') }}
             </span>
           </h2>
         </div>
         <div class="flex items-end gap-4 md:justify-end">
-          <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 max-w-xs md:text-right">
-            // Kolaborasi bersama bisnis lokal, UMKM, hingga startup untuk membangun website yang berdampak.
+          <p class="font-mono text-xs text-zinc-500 max-w-xs md:text-right">
+            {{ tr('// Kolaborasi bersama bisnis lokal, UMKM, hingga startup untuk membangun website yang berdampak.') }}
           </p>
           <img
             src="{{ asset('assets/images/willy-pixel-thumbs.png?v=2') }}"
@@ -92,7 +92,7 @@
                   @endfor
                 </div>
                 <p class="text-sm sm:text-base text-zinc-700 leading-relaxed mb-6">
-                  &ldquo;{{ $testimonial->quote }}&rdquo;
+                  &ldquo;{{ tr($testimonial->quote) }}&rdquo;
                 </p>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-zinc-100">
@@ -120,7 +120,7 @@
               href="{{ route('testimoni.create.public') }}"
               class="inline-flex items-center px-4 h-11 rounded-xl bg-zinc-950 hover:bg-rose-600 text-white font-mono text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0_0_rgba(9,9,11,0.18)] transition"
             >
-              <i class="fa-solid fa-pen-to-square mr-1.5"></i>Kirim Testimoni
+              <i class="fa-solid fa-pen-to-square mr-1.5"></i>{{ tr('Kirim Testimoni') }}
             </a>
             <button
               id="testi-prev"

@@ -16,20 +16,20 @@
         <div class="pb-4 md:pb-12">
           <div class="inline-flex items-center gap-3 mb-4">
             <span class="w-8 h-[2px] bg-rose-600 rounded-full"></span>
-            <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600 dark:text-rose-400">
-              05 // Layanan &amp; Jasa
+            <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600">
+              {{ tr('05 // Layanan & Jasa') }}
             </span>
           </div>
-          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 dark:text-white leading-[0.95]">
-            SOLUSI WEB YANG
-            <span class="text-rose-600 dark:text-rose-500">
-              SIAP MEMBANTU BISNISMU.
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 leading-[0.95]">
+            {{ tr('SOLUSI WEB YANG') }}
+            <span class="text-rose-600">
+              {{ tr('SIAP MEMBANTU BISNISMU.') }}
             </span>
           </h2>
         </div>
         <div class="flex items-end gap-4 md:justify-end">
-          <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 max-w-xs md:text-right pb-4 md:pb-12">
-            // Mulai dari bangun website baru, perawatan rutin, hingga perbaikan bug &amp; pengembangan fitur.
+          <p class="font-mono text-xs text-zinc-500 max-w-xs md:text-right pb-4 md:pb-12">
+            {{ tr('// Mulai dari bangun website baru, perawatan rutin, hingga perbaikan bug & pengembangan fitur.') }}
           </p>
           <img
             src="{{ asset('assets/images/willy-pixel-arms.png') }}"
@@ -67,11 +67,11 @@
                 </span>
               </div>
 
-              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-950 dark:text-white mb-3 {{ $sc['hover'] }} transition-colors">
-                {{ $service->title }}
+              <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-950 mb-3 {{ $sc['hover'] }} transition-colors">
+                {{ tr($service->title) }}
               </h3>
-              <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
-                {{ $service->description }}
+              <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-8">
+                {{ tr($service->description) }}
               </p>
             </div>
 
@@ -82,7 +82,7 @@
                 @endforeach
               </div>
               <a href="{{ url('/#kontak') }}" class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-zinc-950 {{ $sc['hover'] }} transition">
-                <span>Konsultasi</span>
+                <span>{{ tr('Konsultasi') }}</span>
                 <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
               </a>
             </div>

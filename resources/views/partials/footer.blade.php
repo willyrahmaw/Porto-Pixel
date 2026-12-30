@@ -24,19 +24,19 @@
 
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:pl-56 lg:pl-64 relative z-20">
           <div>
-            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">// 1 Klien &bull; 1 Fokus</span>
-            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-zinc-950 dark:text-white leading-[0.95] mt-1">
-              {{ $siteSettings->footer_cta_title }}
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-rose-600">// {{ tr('1 Klien • 1 Fokus') }}</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight text-zinc-950 leading-[0.95] mt-1">
+              {{ tr($siteSettings->footer_cta_title) }}
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="{{ url('/#kontak') }}" class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-wider shadow-[4px_4px_0_0_rgba(225,29,72,0.35)] hover:-translate-y-0.5 transition">
-              <span>Mulai Konsultasi</span>
+              <span>{{ tr('Mulai Konsultasi') }}</span>
               <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
             </a>
             <a href="{{ url('/#hero') }}" class="group inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-100 hover:bg-zinc-950 hover:text-white border border-zinc-200 text-xs font-mono font-bold uppercase tracking-wider transition">
-              <span>Ke Atas</span>
+              <span>{{ tr('Ke Atas') }}</span>
               <i class="fa-solid fa-rocket transition-transform group-hover:-translate-y-1"></i>
             </a>
           </div>
@@ -70,14 +70,14 @@
 
         <!-- Clean Pill Nav (Direct Section Anchors) -->
         <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs font-bold uppercase tracking-wider text-zinc-600" aria-label="Navigasi Footer">
-          <a href="{{ url('/#hero') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Beranda</a>
-          <a href="{{ url('/#tentang') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Tentang</a>
-          <a href="{{ url('/#proyek') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Proyek</a>
-          <a href="{{ url('/#keahlian') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Keahlian</a>
-          <a href="{{ url('/#jasa') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Jasa</a>
-          <a href="{{ url('/#cara-kerja') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Cara Kerja</a>
-          <a href="{{ url('/#klien') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Klien</a>
-          <a href="{{ url('/#kontak') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">Kontak</a>
+          <a href="{{ url('/#hero') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Beranda') }}</a>
+          <a href="{{ url('/#tentang') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Tentang') }}</a>
+          <a href="{{ url('/#proyek') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Proyek') }}</a>
+          <a href="{{ url('/#keahlian') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Keahlian') }}</a>
+          <a href="{{ url('/#jasa') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Jasa') }}</a>
+          <a href="{{ url('/#cara-kerja') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Cara Kerja') }}</a>
+          <a href="{{ url('/#klien') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Klien') }}</a>
+          <a href="{{ url('/#kontak') }}" class="px-3 py-1.5 rounded-full hover:bg-rose-600 hover:text-white transition">{{ tr('Kontak') }}</a>
         </nav>
 
         <!-- Socials (Unified Rose Theme) -->

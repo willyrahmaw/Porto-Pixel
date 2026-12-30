@@ -34,6 +34,15 @@ Route::get('/sitemap.xml', function () {
         ->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
+// Language Switcher (ID <-> EN via Translation API + Cache)
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['id', 'en'], true)) {
+        session(['locale' => $locale]);
+    }
+
+    return redirect()->back(fallback: '/');
+})->name('lang.switch');
+
 // Public Standalone Menu Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/tentang', [AboutController::class, 'index'])->name('tentang');

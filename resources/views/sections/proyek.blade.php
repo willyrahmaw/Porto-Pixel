@@ -18,20 +18,20 @@
         <div>
           <div class="inline-flex items-center gap-3 mb-4">
             <span class="w-8 h-[2px] bg-rose-600 rounded-full"></span>
-            <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600 dark:text-rose-400">
-              03 // Portofolio Karya
+            <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600">
+              {{ tr('03 // Portofolio Karya') }}
             </span>
           </div>
-          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 dark:text-white leading-[0.95]">
-            PROYEK PILIHAN YANG
-            <span class="text-rose-600 dark:text-rose-500">
-              TELAH DIBANGUN.
+          <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 leading-[0.95]">
+            {{ tr('PROYEK PILIHAN YANG') }}
+            <span class="text-rose-600">
+              {{ tr('TELAH DIBANGUN.') }}
             </span>
           </h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter Proyek">
-          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-rose-500 transition">Semua</button>
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl bg-white border border-zinc-200 text-xs font-bold text-zinc-700 hover:border-rose-500 transition">{{ tr('Semua') }}</button>
           <button type="button" data-filter="webapp" class="filter-btn px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-rose-500 transition">Web App</button>
           <button type="button" data-filter="company" class="filter-btn px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-rose-500 transition">Company Profile</button>
           <button type="button" data-filter="landing" class="filter-btn px-4 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:border-rose-500 transition">Landing Page</button>
@@ -73,11 +73,11 @@
                   </span>
                   <span class="font-mono text-xs text-zinc-400">0{{ $idx + 1 }}</span>
                 </div>
-                <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-950 dark:text-white mb-3 {{ $accent['hover'] }} transition">
-                  <a href="{{ route('proyek.show', $project->slug) }}">{{ $project->title }}</a>
+                <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-950 mb-3 {{ $accent['hover'] }} transition">
+                  <a href="{{ route('proyek.show', $project->slug) }}">{{ tr($project->title) }}</a>
                 </h3>
-                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                  {{ $project->summary }}
+                <p class="text-sm sm:text-base text-zinc-600 leading-relaxed mb-6">
+                  {{ tr($project->summary) }}
                 </p>
               </div>
 
@@ -88,12 +88,12 @@
                   @endforeach
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
-                  <button type="button" class="open-project-modal inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-xs font-extrabold uppercase tracking-wider {{ $accent['btn'] }} dark:hover:text-white transition">
-                    <span>Detail Proyek</span>
+                  <button type="button" class="open-project-modal inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-950 text-white text-xs font-extrabold uppercase tracking-wider {{ $accent['btn'] }} transition">
+                    <span>{{ tr('Detail Proyek') }}</span>
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                   </button>
-                  <a href="{{ route('proyek.show', $project->slug) }}" class="px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 font-mono text-xs font-bold uppercase text-zinc-700 dark:text-zinc-300 hover:border-rose-500 transition">
-                    Halaman Detail
+                  <a href="{{ route('proyek.show', $project->slug) }}" class="px-4 py-2.5 rounded-xl border border-zinc-200 font-mono text-xs font-bold uppercase text-zinc-700 hover:border-rose-500 transition">
+                    {{ tr('Halaman Detail') }}
                   </a>
                   <a href="{{ $project->repo_url ?: $siteSettings->github_url }}" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 transition" aria-label="GitHub">
                     <i class="fa-brands fa-github text-base"></i>

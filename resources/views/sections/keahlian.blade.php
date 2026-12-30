@@ -15,14 +15,14 @@
       <div class="mb-14 sm:mb-16 reveal-on-scroll">
         <div class="inline-flex items-center gap-3 mb-4">
           <span class="w-8 h-[2px] bg-rose-600 rounded-full"></span>
-          <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600 dark:text-rose-400">
-            04 // Keahlian &amp; Tech Stack
+          <span class="font-mono text-xs font-bold tracking-[0.22em] uppercase text-rose-600">
+            {{ tr('04 // Keahlian & Tech Stack') }}
           </span>
           <span class="w-8 h-[2px] bg-rose-600 rounded-full"></span>
         </div>
-        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 dark:text-white leading-[0.95]">
-          TEKNOLOGI &amp; ALAT YANG
-          <span class="text-rose-600 dark:text-rose-500">SAYA KUASAI.</span>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 leading-[0.95]">
+          {{ tr('TEKNOLOGI & ALAT YANG') }}
+          <span class="text-rose-600">{{ tr('SAYA KUASAI.') }}</span>
         </h2>
       </div>
 

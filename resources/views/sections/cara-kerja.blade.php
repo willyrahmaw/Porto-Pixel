@@ -18,13 +18,13 @@
           <span>1 Klien &bull; 1 Fokus</span>
         </div>
 
-        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 dark:text-white leading-[0.95] mb-6">
-          CARA KERJA SAYA &mdash;
-          <span class="text-rose-600 dark:text-rose-500">3 LANGKAH JELAS.</span>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-zinc-950 leading-[0.95] mb-6">
+          {{ tr('CARA KERJA SAYA —') }}
+          <span class="text-rose-600">{{ tr('3 LANGKAH JELAS.') }}</span>
         </h2>
 
-        <p class="text-base sm:text-lg font-medium italic text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          &ldquo;Bukan sekadar membangun lalu pergi &mdash; saya tetap siap mendampingi setiap kali Anda butuh bantuan.&rdquo;
+        <p class="text-base sm:text-lg font-medium italic text-zinc-600 leading-relaxed">
+          &ldquo;{{ tr('Bukan sekadar membangun lalu pergi — saya tetap siap mendampingi setiap kali Anda butuh bantuan.') }}&rdquo;
         </p>
       </div>
 
@@ -47,10 +47,10 @@
                       <i class="{{ $step->icon_class }} text-lg text-rose-400 dark:text-white"></i>
                     </div>
                     <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide mb-3">
-                      {{ $step->title }}
+                      {{ tr($step->title) }}
                     </h3>
-                    <p class="text-sm text-zinc-300 dark:text-white/90 leading-relaxed mb-6">
-                      {{ $step->description }}
+                    <p class="text-sm text-zinc-300 leading-relaxed mb-6">
+                      {{ tr($step->description) }}
                     </p>
                   </div>
                   <div class="flex flex-wrap gap-2 font-mono text-[11px] font-semibold pt-5 border-t border-white/15">
@@ -73,11 +73,11 @@
                       </span>
                       <i class="{{ $step->icon_class }} text-lg text-rose-500"></i>
                     </div>
-                    <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-zinc-950 dark:text-white mb-3">
-                      {{ $step->title }}
+                    <h3 class="font-display text-2xl sm:text-3xl uppercase tracking-wide text-zinc-950 mb-3">
+                      {{ tr($step->title) }}
                     </h3>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">
-                      {{ $step->description }}
+                    <p class="text-sm text-zinc-600 leading-relaxed mb-6">
+                      {{ tr($step->description) }}
                     </p>
                   </div>
                   <div class="flex flex-wrap gap-2 font-mono text-[11px] font-semibold text-zinc-600 dark:text-zinc-300 pt-5 border-t border-zinc-100 dark:border-zinc-800">
@@ -94,7 +94,7 @@
 
       <div class="mt-12 text-center reveal-on-scroll">
         <a href="{{ url('/#kontak') }}" class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-zinc-950 text-white text-xs font-extrabold uppercase tracking-wider shadow-lg hover:bg-rose-600 transition">
-          <span>Mulai Konsultasi 1:1</span>
+          <span>{{ tr('Mulai Konsultasi 1:1') }}</span>
           <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
         </a>
       </div>

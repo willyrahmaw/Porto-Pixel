@@ -8,6 +8,13 @@
        ====================================================================== -->
   <section id="hero" class="relative min-h-screen w-full overflow-hidden flex flex-col items-center justify-between pt-8 sm:pt-12">
 
+    <!-- Top-Right Hero Language Switcher (ID | EN) -->
+    @php $heroLocale = app()->getLocale(); @endphp
+    <div class="absolute top-5 right-5 sm:right-8 z-40 inline-flex items-center rounded-full bg-white/90 backdrop-blur-md border border-zinc-900/10 p-1 shadow-md font-mono text-[11px] font-bold">
+      <a href="{{ route('lang.switch', 'id') }}" class="px-3 py-1 rounded-full {{ $heroLocale === 'id' ? 'bg-rose-600 text-white' : 'text-zinc-600 hover:text-zinc-950' }} transition">ID</a>
+      <a href="{{ route('lang.switch', 'en') }}" class="px-3 py-1 rounded-full {{ $heroLocale === 'en' ? 'bg-rose-600 text-white' : 'text-zinc-600 hover:text-zinc-950' }} transition">EN</a>
+    </div>
+
     <!-- Layer 0: Pixel-Art Sakura & Cityscape Background -->
     <div class="absolute inset-0 pointer-events-none select-none z-0" aria-hidden="true">
       <img
@@ -41,7 +48,7 @@
           href="#proyek"
           class="inline-flex items-center justify-center px-6 sm:px-7 py-3 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] shadow-[0_0_28px_rgba(225,29,72,0.42)] transition-all duration-200 hover:-translate-y-0.5"
         >
-          Lihat Karya Saya
+          {{ tr('Lihat Karya Saya') }}
         </a>
         <a
           href="#kontak"

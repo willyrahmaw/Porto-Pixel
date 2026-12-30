@@ -17,18 +17,24 @@
 
       <!-- Center Nav Links (Direct Section Anchors) -->
       <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-600" aria-label="Navigasi Utama">
-        <a href="{{ url('/#hero') }}" data-nav="hero" class="nav-spy text-rose-600 transition">Home</a>
-        <a href="{{ url('/#tentang') }}" data-nav="tentang" class="nav-spy hover:text-zinc-950 transition">Tentang</a>
-        <a href="{{ url('/#proyek') }}" data-nav="proyek" class="nav-spy hover:text-zinc-950 transition">Proyek</a>
-        <a href="{{ url('/#keahlian') }}" data-nav="keahlian" class="nav-spy hover:text-zinc-950 transition">Keahlian</a>
-        <a href="{{ url('/#jasa') }}" data-nav="jasa" class="nav-spy hover:text-zinc-950 transition">Jasa</a>
-        <a href="{{ url('/#cara-kerja') }}" data-nav="cara-kerja" class="nav-spy hover:text-zinc-950 transition">Cara Kerja</a>
-        <a href="{{ url('/#klien') }}" data-nav="klien" class="nav-spy hover:text-zinc-950 transition">Klien</a>
+        <a href="{{ url('/#hero') }}" data-nav="hero" class="nav-spy text-rose-600 transition">{{ tr('Beranda') }}</a>
+        <a href="{{ url('/#tentang') }}" data-nav="tentang" class="nav-spy hover:text-zinc-950 transition">{{ tr('Tentang') }}</a>
+        <a href="{{ url('/#proyek') }}" data-nav="proyek" class="nav-spy hover:text-zinc-950 transition">{{ tr('Proyek') }}</a>
+        <a href="{{ url('/#keahlian') }}" data-nav="keahlian" class="nav-spy hover:text-zinc-950 transition">{{ tr('Keahlian') }}</a>
+        <a href="{{ url('/#jasa') }}" data-nav="jasa" class="nav-spy hover:text-zinc-950 transition">{{ tr('Jasa') }}</a>
+        <a href="{{ url('/#cara-kerja') }}" data-nav="cara-kerja" class="nav-spy hover:text-zinc-950 transition">{{ tr('Cara Kerja') }}</a>
+        <a href="{{ url('/#klien') }}" data-nav="klien" class="nav-spy hover:text-zinc-950 transition">{{ tr('Klien') }}</a>
       </nav>
 
-      <!-- Right Controls: Circular Contact Button + Mobile Trigger -->
+      <!-- Right Controls: Language Switcher + Circular Contact Button + Mobile Trigger -->
       <div class="flex items-center gap-2 shrink-0">
-        <a href="{{ url('/#kontak') }}" aria-label="Hubungi Saya" title="Hubungi Saya" class="w-9 h-9 rounded-full bg-zinc-950 border border-zinc-900/10 text-white flex items-center justify-center hover:bg-rose-600 hover:border-transparent transition-all duration-200">
+        @php $curLocale = app()->getLocale(); @endphp
+        <div class="inline-flex items-center rounded-full bg-zinc-100 border border-zinc-200 p-0.5 font-mono text-[10px] font-bold">
+          <a href="{{ route('lang.switch', 'id') }}" class="px-2.5 py-1 rounded-full {{ $curLocale === 'id' ? 'bg-rose-600 text-white' : 'text-zinc-600 hover:text-zinc-950' }} transition">ID</a>
+          <a href="{{ route('lang.switch', 'en') }}" class="px-2.5 py-1 rounded-full {{ $curLocale === 'en' ? 'bg-rose-600 text-white' : 'text-zinc-600 hover:text-zinc-950' }} transition">EN</a>
+        </div>
+
+        <a href="{{ url('/#kontak') }}" aria-label="{{ tr('Hubungi Saya') }}" title="{{ tr('Hubungi Saya') }}" class="w-9 h-9 rounded-full bg-zinc-950 border border-zinc-900/10 text-white flex items-center justify-center hover:bg-rose-600 hover:border-transparent transition-all duration-200">
           <i class="fa-solid fa-phone text-xs"></i>
         </a>
 
