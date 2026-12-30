@@ -15,9 +15,12 @@ class HomeController extends Controller
 {
     public function index(): View
     {
+        $projects = Project::with('images')->where('is_published', true)->orderBy('sort_order')->orderByDesc('id')->get();
+
         return view('pages.home', [
             'about' => AboutProfile::current(),
-            'projects' => Project::with('images')->where('is_published', true)->orderBy('sort_order')->orderByDesc('id')->get(),
+            'projects' => $projects,
+            'projectCount' => $projects->count(),
             'skills' => Skill::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(),
             'services' => Service::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get(),
             'steps' => WorkflowStep::orderBy('sort_order')->orderBy('id')->get(),

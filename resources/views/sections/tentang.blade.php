@@ -25,15 +25,21 @@
         <span class="text-rose-600 dark:text-rose-500">{{ $about->heading_accent }}</span>
       </h2>
 
-      <div class="space-y-5 text-base sm:text-lg lg:text-xl text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-3xl mx-auto mb-12">
-        <p>{{ $about->bio_paragraph_1 }}</p>
-        <p>{{ $about->bio_paragraph_2 }}</p>
+      @php
+        $allowedTags = '<b><strong><i><em><u><br><p><span><a>';
+      @endphp
+      <div class="space-y-5 text-base sm:text-lg lg:text-xl text-zinc-600 leading-relaxed max-w-3xl mx-auto mb-12 [&_strong]:text-zinc-950 [&_strong]:font-bold [&_b]:text-zinc-950 [&_b]:font-bold [&_a]:text-rose-600 [&_a]:underline">
+        <p>{!! strip_tags($about->bio_paragraph_1, $allowedTags) !!}</p>
+        <p>{!! strip_tags($about->bio_paragraph_2, $allowedTags) !!}</p>
       </div>
 
+      @php
+        $realProjectCount = $projectCount ?? (isset($projects) ? $projects->count() : \App\Models\Project::where('is_published', true)->count());
+      @endphp
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 sm:gap-10 max-w-2xl mx-auto pt-10 border-t border-zinc-200 dark:border-zinc-800">
         <div class="flex flex-col items-center">
-          <span class="count-up-stat font-display text-4xl sm:text-5xl lg:text-6xl text-zinc-950 dark:text-white leading-none" data-target="{{ $about->projects_count }}">
-            {{ $about->projects_count }}
+          <span class="count-up-stat font-display text-4xl sm:text-5xl lg:text-6xl text-zinc-950 dark:text-white leading-none" data-target="{{ $realProjectCount }}">
+            {{ $realProjectCount }}
           </span>
           <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400 mt-2">
             Project Selesai
