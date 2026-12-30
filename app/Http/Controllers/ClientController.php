@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BlockedIp;
 use App\Models\Client;
 use App\Models\Testimonial;
 use Illuminate\Http\RedirectResponse;
@@ -36,10 +37,10 @@ class ClientController extends Controller
 
     public function storeTestimonial(Request $request): RedirectResponse
     {
-        // 1. Honeypot check: bots often auto-fill hidden fields
+        // 1. Honeypot check: bots often auto-fill hidden fields -> Permanent IP Ban
         if ($request->filled('website_url')) {
-            return redirect()->route('testimoni.create.public')
-                ->with('testimonial_error', 'Permintaan terdeteksi sebagai spam otomatis.');
+            BlockedIp::ban($request->ip(), 'Bot Honeypot (/kirim-testimoni)', '/' . $request->path());
+            abort(403, 'Akses IP Anda diblokir permanen.');
         }
 
         // 2. Minimum human fill time check (>= 2 seconds since form rendered)

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlockedIpController as AdminBlockedIpController;
 use App\Http\Controllers\Admin\ClientController as AdminClientController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
@@ -67,6 +68,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/akun', [AdminProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/akun', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::put('/akun/password', [AdminProfileController::class, 'updatePassword'])->name('profile.password');
+
+    Route::get('/keamanan-ip', [AdminBlockedIpController::class, 'index'])->name('blocked-ips.index');
+    Route::post('/keamanan-ip', [AdminBlockedIpController::class, 'store'])->name('blocked-ips.store');
+    Route::delete('/keamanan-ip/{blockedIp}', [AdminBlockedIpController::class, 'destroy'])->name('blocked-ips.destroy');
 
     Route::get('/tentang', [AdminAboutController::class, 'edit'])->name('about.edit');
     Route::put('/tentang', [AdminAboutController::class, 'update'])->name('about.update');

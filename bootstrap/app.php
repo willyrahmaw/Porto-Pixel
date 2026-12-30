@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Middleware\BlockMaliciousIps;
 use App\Http\Middleware\SecurityHeaders;
+use App\Models\BlockedIp;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,20 +16,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prepend(BlockMaliciousIps::class);
         $middleware->append(SecurityHeaders::class);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
             if ($request->is('kirim-testimoni')) {
-                return redirect()->route('testimoni.create.public')
-                    ->withInput()
-                    ->with('testimonial_error', 'Mohon tunggu sebentar sebelum mengirim testimoni berikutnya.');
+                BlockedIp::ban($request->ip(), 'Spam Throttle (/kirim-testimoni)', '/' . $request->path());
+                abort(403, 'Akses IP Anda diblokir permanen.');
             }
             if ($request->is('admin/login')) {
-                return redirect()->route('admin.login')
-                    ->withInput($request->only('email'))
-                    ->withErrors(['email' => 'Terlalu banyak percobaan login. Silakan tunggu 1 menit.']);
+                BlockedIp::ban($request->ip(), 'Brute-force Login Admin', '/' . $request->path());
+                abort(403, 'Akses IP Anda diblokir permanen.');
             }
         });
 

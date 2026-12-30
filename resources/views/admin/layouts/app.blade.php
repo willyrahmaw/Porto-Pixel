@@ -71,6 +71,9 @@
         <a href="{{ route('admin.profile.edit') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.profile.*') ? 'bg-rose-600 text-white' : 'text-zinc-400 hover:bg-white/5 hover:text-white' }} transition">
           <i class="fa-solid fa-shield-halved w-4"></i><span>Akun &amp; Password</span>
         </a>
+        <a href="{{ route('admin.blocked-ips.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.blocked-ips.*') ? 'bg-rose-600 text-white' : 'text-zinc-400 hover:bg-white/5 hover:text-white' }} transition">
+          <i class="fa-solid fa-ban w-4"></i><span>Keamanan IP</span>
+        </a>
       </nav>
     </div>
 
