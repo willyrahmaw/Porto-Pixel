@@ -24,6 +24,7 @@ class SettingController extends Controller
             'hero_intro_prefix' => ['required', 'string', 'max:120'],
             'hero_typed_roles' => ['required', 'string'],
             'hero_location' => ['required', 'string', 'max:120'],
+            'marquee_items' => ['nullable', 'string', 'max:500'],
             'whatsapp_number' => ['required', 'string', 'max:30'],
             'contact_email' => ['required', 'email', 'max:150'],
             'github_url' => ['required', 'url', 'max:255'],
@@ -35,6 +36,9 @@ class SettingController extends Controller
 
         $roles = array_values(array_filter(array_map('trim', explode(',', $data['hero_typed_roles']))));
         $data['hero_typed_roles'] = $roles ?: ['Web Developer'];
+
+        $marquee = array_values(array_filter(array_map('trim', explode(',', $data['marquee_items'] ?? ''))));
+        $data['marquee_items'] = $marquee ?: ['WILLY RAHMA WIJAYA', 'CREATIVE WEB DEVELOPER', 'FRONTEND ARCHITECTURE', 'INTERACTIVE UI / UX', 'HIGH PERFORMANCE WEB'];
 
         $setting = SiteSetting::first();
         if ($setting) {

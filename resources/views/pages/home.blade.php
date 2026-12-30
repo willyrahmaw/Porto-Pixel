@@ -178,31 +178,22 @@
   </section>
 
   <!-- KINETIC EDITORIAL MARQUEE DIVIDER -->
-  <div class="relative z-20 w-full bg-zinc-950 dark:bg-rose-600 text-white py-3.5 border-y border-white/10 overflow-hidden select-none shadow-xl">
+  @php
+    $marqueeItems = $siteSettings->marquee_items ?: ['WILLY RAHMA WIJAYA', 'CREATIVE WEB DEVELOPER', 'FRONTEND ARCHITECTURE', 'INTERACTIVE UI / UX', 'HIGH PERFORMANCE WEB'];
+  @endphp
+  <div class="relative z-20 w-full bg-zinc-950 text-white py-3.5 border-y border-white/10 overflow-hidden select-none shadow-xl">
     <div class="marquee-track flex items-center gap-8 font-mono text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
       <div class="flex items-center gap-8 shrink-0">
-        <span>WILLY RAHMA WIJAYA</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>CREATIVE WEB DEVELOPER</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>FRONTEND ARCHITECTURE</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>INTERACTIVE UI / UX</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>HIGH PERFORMANCE WEB</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
+        @foreach($marqueeItems as $item)
+          <span>{{ $item }}</span>
+          <span class="text-rose-500">✦</span>
+        @endforeach
       </div>
       <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
-        <span>WILLY RAHMA WIJAYA</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>CREATIVE WEB DEVELOPER</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>FRONTEND ARCHITECTURE</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>INTERACTIVE UI / UX</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
-        <span>HIGH PERFORMANCE WEB</span>
-        <span class="text-rose-500 dark:text-amber-300">✦</span>
+        @foreach($marqueeItems as $item)
+          <span>{{ $item }}</span>
+          <span class="text-rose-500">✦</span>
+        @endforeach
       </div>
     </div>
   </div>

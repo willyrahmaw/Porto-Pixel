@@ -11,6 +11,7 @@ class SiteSetting extends Model
         'hero_intro_prefix',
         'hero_typed_roles',
         'hero_location',
+        'marquee_items',
         'whatsapp_number',
         'contact_email',
         'github_url',
@@ -31,6 +32,7 @@ class SiteSetting extends Model
     {
         return [
             'hero_typed_roles' => 'array',
+            'marquee_items' => 'array',
         ];
     }
 
@@ -41,6 +43,7 @@ class SiteSetting extends Model
             'hero_intro_prefix' => "I'm Willy, a",
             'hero_typed_roles' => ['Web Developer', 'Full Stack Dev', 'ML Enthusiast'],
             'hero_location' => 'Based in Indonesia',
+            'marquee_items' => ['WILLY RAHMA WIJAYA', 'CREATIVE WEB DEVELOPER', 'FRONTEND ARCHITECTURE', 'INTERACTIVE UI / UX', 'HIGH PERFORMANCE WEB'],
             'whatsapp_number' => '6281234567890',
             'contact_email' => 'willyrahma@example.com',
             'github_url' => 'https://github.com',
