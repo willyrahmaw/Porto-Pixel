@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Client;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class ClientController extends Controller
+{
+    public function index(): View
+    {
+        $clients = Client::orderBy('sort_order')->orderBy('id')->get();
+
+        return view('admin.clients.index', compact('clients'));
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'icon_class' => ['required', 'string', 'max:100'],
+            'sort_order' => ['required', 'integer', 'min:0'],
+        ]);
+        $data['is_active'] = true;
+
+        Client::create($data);
+
+        return back()->with('status', 'Klien berhasil ditambahkan.');
+    }
+
+    public function update(Request $request, Client $klien): RedirectResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'icon_class' => ['required', 'string', 'max:100'],
+            'sort_order' => ['required', 'integer', 'min:0'],
+        ]);
+        $data['is_active'] = $request->boolean('is_active');
+
+        $klien->update($data);
+
+        return back()->with('status', 'Klien berhasil diperbarui.');
+    }
+
+    public function destroy(Client $klien): RedirectResponse
+    {
+        $klien->delete();
+
+        return back()->with('status', 'Klien berhasil dihapus.');
+    }
+}

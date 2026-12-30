@@ -1,0 +1,598 @@
+/* ==========================================================================
+   WILLY RAHMA WIJAYA — "CETAR" EDITORIAL HERO + SCROLL-TRAVELLING ABOUT
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #faf7f0;
+  --text-main: #09090b;
+  --accent-hot: #ff1e42;
+  --accent-orange: #ff6b00;
+}
+
+html.dark {
+  --bg-canvas: #09090b;
+  --text-main: #fafafa;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Bold Dot + Crosshair Architectural Matrix */
+.bg-editorial-grid {
+  background-image:
+    radial-gradient(rgba(9, 9, 11, 0.14) 1.25px, transparent 1.25px),
+    linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  mask-image: radial-gradient(ellipse 92% 82% at 50% 45%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 45%, #000 55%, transparent 100%);
+}
+
+html.dark .bg-editorial-grid {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1.25px, transparent 1.25px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Monumental Poster Typography (Anton) */
+.poster-title-name {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+}
+
+.poster-title-role {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(3.4rem, 13.8vw, 14.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: #e11d48;
+}
+
+@media (max-width: 640px) {
+  .poster-title-name {
+    white-space: normal;
+    font-size: clamp(1.05rem, 4.6vw, 1.45rem);
+    letter-spacing: 0.2em;
+    line-height: 1.25;
+  }
+  .poster-title-role {
+    font-size: clamp(2.85rem, 13.8vw, 4.4rem);
+  }
+}
+
+/* Ethereal Editorial Serif Hero Typography */
+.editorial-serif-hero {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+@keyframes blinkCaret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.typed-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  font-style: normal;
+  font-weight: 300;
+  animation: blinkCaret 0.85s steps(1, end) infinite;
+}
+
+/* Unified Skills Matrix Hover Focus */
+.skills-focus-group:hover .skill-pill:not(:hover) {
+  opacity: 0.3;
+  transform: scale(0.96);
+}
+
+/* Solid Crimson Studio Portal behind Willy */
+.hero-portal-glow {
+  background-color: #e11d48;
+  box-shadow:
+    0 30px 90px -10px rgba(225, 29, 72, 0.45),
+    0 0 100px rgba(225, 29, 72, 0.22);
+}
+
+/* About Section Pedestal Inner Studio Backdrop */
+.about-pedestal-glow {
+  background-color: #be123c;
+}
+
+/* Rotating Orbital SVG Text Ring */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverseSlow {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-orbital {
+  animation: spinSlow 32s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spinReverseSlow 24s linear infinite;
+}
+
+/* Floating Glass Orbit Cards */
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+@keyframes floatYAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-0.5deg);
+  }
+}
+
+.animate-float-left {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.animate-float-right {
+  animation: floatYAlt 5.6s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+/* Travelling Subject Wrapper (Scroll-driven FLIP coordinates) */
+#travelling-subject {
+  transform-origin: top left;
+  will-change: transform, border-radius;
+}
+
+/* Subject Cutout Dramatic Studio Shadow */
+.subject-stage {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  filter:
+    drop-shadow(0 26px 48px rgba(9, 9, 11, 0.34))
+    drop-shadow(0 4px 14px rgba(225, 29, 72, 0.15));
+  transition: border-radius 0.35s ease;
+}
+
+/* Subtle fade mask on bottom of portrait when docked freely in Minimalist Magazine About */
+#travelling-subject.is-docked-about .subject-stage {
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+
+.portrait-overlay.smooth-clip {
+  transition: clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keep Pixel Art 100% crisp on high-DPI displays */
+.pixel-art-img {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* Seamless Top & Bottom Alpha Feathering for Pixel-Art Section Backgrounds */
+.pixel-bg-blend {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+}
+
+.pixel-bg-blend-top {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 100%
+  );
+}
+
+/* Magnifying Glass / Pixel Loupe Ring */
+.loupe-lens {
+  width: 176px;
+  height: 176px;
+  border-radius: 9999px;
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 0 0 1px rgba(9, 9, 11, 0.28),
+    0 14px 34px rgba(9, 9, 11, 0.35),
+    0 0 24px rgba(255, 30, 66, 0.35),
+    inset 0 0 18px rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translate(-50%, -50%) scale(0.7);
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, top, transform, opacity;
+}
+
+.loupe-lens.is-active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.loupe-handle {
+  position: absolute;
+  bottom: -14px;
+  right: -10px;
+  width: 30px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #18181b;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transform: rotate(42deg);
+}
+
+/* Parallax smoothness */
+.parallax-layer {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Mode Switcher Active State (Hero & About synced buttons) */
+.mode-btn {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mode-btn.active {
+  background-color: #e11d48;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px -2px rgba(225, 29, 72, 0.45);
+}
+
+/* Infinite Kinetic Marquee Ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScrollReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.marquee-track-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollReverse 32s linear infinite;
+}
+
+.marquee-track-slow:hover,
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Soft Fade at Left/Right Edges of Skill Marquee */
+.edge-fade-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* Linear / Vercel Style Cursor Spotlight Glow Card */
+.spotlight-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(255, 30, 66, 0.14),
+    rgba(255, 107, 0, 0.06) 40%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Agency Accordion Rows for Services Section */
+.service-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-row.is-open .service-accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.service-accordion-inner {
+  overflow: hidden;
+}
+
+.service-toggle-icon {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.service-row.is-open .service-toggle-icon {
+  transform: rotate(45deg);
+  background-color: #e11d48;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Scroll-Lit Laser Spine Workflow Section */
+.workflow-step {
+  opacity: 0.45;
+  transform: translateX(0);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workflow-step.is-active-step {
+  opacity: 1;
+  transform: translateX(6px);
+}
+
+.workflow-node {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workflow-step.is-active-step .workflow-node {
+  background-color: #e11d48;
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 0 24px rgba(225, 29, 72, 0.5);
+  transform: scale(1.12);
+}
+
+.workflow-nav-pill {
+  transition: all 0.25s ease;
+}
+
+.workflow-nav-pill.is-active-pill {
+  background-color: #e11d48;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.4);
+}
+
+/* Interactive Cursor-Spotlight Wordmark Reveal in Footer */
+.footer-wordmark-wrap {
+  --fx: 50%;
+  --fy: 50%;
+}
+
+.footer-wordmark-text {
+  font-family: 'Anton', Impact, sans-serif;
+  font-size: clamp(2.1rem, 7.4vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.footer-wordmark-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(9, 9, 11, 0.22);
+}
+
+html.dark .footer-wordmark-outline {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.2);
+}
+
+.footer-wordmark-glow {
+  color: #e11d48;
+  mask-image: radial-gradient(200px circle at var(--fx) var(--fy), #000 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(200px circle at var(--fx) var(--fy), #000 20%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.footer-wordmark-wrap:hover .footer-wordmark-glow {
+  opacity: 1;
+}
+
+/* Entrance Animations */
+@keyframes zoomReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-zoom-reveal {
+  animation: zoomReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll Reveal Utility for About Content */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Portfolio Filter Pill Active State */
+.filter-btn {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-btn.active {
+  background-color: #e11d48;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px -3px rgba(225, 29, 72, 0.4);
+}
+
+/* Project Card Transition & Sticky Stacking Deck */
+.project-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+/* Neo-Pixel Editorial Card Styling (Hard Pixel Shadow + 8-Bit Corner Pixels) */
+.pixel-card {
+  border-width: 2px !important;
+  border-color: rgba(9, 9, 11, 0.14) !important;
+  box-shadow: 6px 6px 0 0 rgba(9, 9, 11, 0.14) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+html.dark .pixel-card {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 6px 6px 0 0 rgba(225, 29, 72, 0.28) !important;
+}
+
+.pixel-card:hover {
+  border-color: #e11d48 !important;
+  box-shadow: 8px 8px 0 0 #e11d48 !important;
+}
+
+.pixel-card::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 5px;
+  height: 5px;
+  background-color: #e11d48;
+  box-shadow:
+    -7px 0 0 0 rgba(225, 29, 72, 0.4),
+    0 7px 0 0 rgba(225, 29, 72, 0.4);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.pixel-card-dark {
+  border: 2px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 6px 6px 0 0 rgba(225, 29, 72, 0.45) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pixel-card-dark:hover {
+  border-color: #e11d48 !important;
+  box-shadow: 8px 8px 0 0 #e11d48 !important;
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.stack-card {
+  position: sticky;
+  top: var(--stack-top, 6.25rem);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .stack-card {
+    top: var(--stack-top-mobile, 5.25rem);
+  }
+}
+
+/* Custom Magnetic Cursor Follower (Desktop only) */
+#cursor-badge {
+  pointer-events: none;
+  transition: transform 0.14s ease-out, opacity 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-orbital,
+  .animate-spin-reverse,
+  .animate-float-left,
+  .animate-float-right,
+  .marquee-track,
+  .animate-zoom-reveal {
+    animation: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
