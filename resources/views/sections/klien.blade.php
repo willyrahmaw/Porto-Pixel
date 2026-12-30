@@ -68,7 +68,10 @@
         >
           @foreach($testimonials as $testimonial)
             @php
-              $initials = collect(explode(' ', $testimonial->client_name))
+              $isAnon = (bool) $testimonial->is_anonymous;
+              $displayName = $isAnon ? 'Klien Anonim' : $testimonial->client_name;
+              $displayMeta = $isAnon ? ($testimonial->role . ' • Identitas Dirahasiakan') : ($testimonial->role . ', ' . $testimonial->company);
+              $initials = $isAnon ? '' : collect(explode(' ', $testimonial->client_name))
                 ->map(fn($w) => strtoupper(substr($w, 0, 1)))
                 ->take(2)
                 ->implode('');
@@ -85,12 +88,16 @@
                 </p>
               </div>
               <div class="flex items-center gap-3 pt-4 border-t border-zinc-100">
-                <div class="w-10 h-10 rounded-full bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                  {{ $initials }}
+                <div class="w-10 h-10 rounded-full {{ $isAnon ? 'bg-zinc-950' : 'bg-rose-600' }} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  @if($isAnon)
+                    <i class="fa-solid fa-user-secret text-sm"></i>
+                  @else
+                    {{ $initials }}
+                  @endif
                 </div>
                 <div>
-                  <p class="font-extrabold text-sm text-zinc-950 leading-tight">{{ $testimonial->client_name }}</p>
-                  <p class="font-mono text-[11px] text-zinc-500">{{ $testimonial->role }}, {{ $testimonial->company }}</p>
+                  <p class="font-extrabold text-sm text-zinc-950 leading-tight">{{ $displayName }}</p>
+                  <p class="font-mono text-[11px] text-zinc-500">{{ $displayMeta }}</p>
                 </div>
               </div>
             </article>

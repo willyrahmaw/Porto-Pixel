@@ -27,6 +27,7 @@ class TestimonialController extends Controller
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'sort_order' => ['required', 'integer', 'min:0'],
         ]);
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
         $data['is_published'] = true;
 
         Testimonial::create($data);
@@ -44,6 +45,7 @@ class TestimonialController extends Controller
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'sort_order' => ['required', 'integer', 'min:0'],
         ]);
+        $data['is_anonymous'] = $request->boolean('is_anonymous');
         $data['is_published'] = $request->boolean('is_published');
 
         $testimoni->update($data);

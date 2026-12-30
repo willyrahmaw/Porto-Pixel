@@ -12,6 +12,7 @@ class Testimonial extends Model
         'company',
         'quote',
         'rating',
+        'is_anonymous',
         'sort_order',
         'is_published',
     ];
@@ -19,6 +20,7 @@ class Testimonial extends Model
     protected function casts(): array
     {
         return [
+            'is_anonymous' => 'boolean',
             'is_published' => 'boolean',
         ];
     }
