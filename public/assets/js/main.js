@@ -20,6 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(finishLoader, 550);
   }
 
+  // 0b. Show Text Skeleton Shimmer Immediately When Switching ID <-> EN
+  document.querySelectorAll('a[href*="/lang/"]').forEach((langLink) => {
+    langLink.addEventListener('click', () => {
+      document.body.classList.add('tr-skeleton-loading');
+    });
+  });
+
   // 1. Ensure Light Theme Only (Dark Mode Removed)
   document.documentElement.classList.remove('dark');
   localStorage.removeItem('willy_theme');

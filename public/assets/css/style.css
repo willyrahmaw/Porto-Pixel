@@ -610,6 +610,30 @@ html.dark .pixel-card {
   display: none;
 }
 
+/* Instant Text Skeleton Shimmer When Switching ID <-> EN */
+body.tr-skeleton-loading h1,
+body.tr-skeleton-loading h2,
+body.tr-skeleton-loading h3,
+body.tr-skeleton-loading p,
+body.tr-skeleton-loading blockquote,
+body.tr-skeleton-loading nav a,
+body.tr-skeleton-loading .skill-pill span {
+  color: transparent !important;
+  background-color: #e4e4e7 !important;
+  border-radius: 0.5rem;
+  animation: skeletonPulse 1.1s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes skeletonPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-spin-orbital,
   .animate-spin-reverse,
