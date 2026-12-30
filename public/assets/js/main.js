@@ -1,40 +1,23 @@
 // "CETAR" Editorial Hero + Scroll-Travelling Portrait to About Section — Willy Rahma Wijaya
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 0. Neo-Pixel Editorial Loading Screen
+  // 0. Instant Hero Skeleton Dismissal
   const pageLoader = document.getElementById('page-loader');
-  const loaderBar = document.getElementById('loader-bar');
-  const loaderPercent = document.getElementById('loader-percent');
-
   if (pageLoader) {
-    let pct = 15;
+    let dismissed = false;
     const finishLoader = () => {
-      pct = 100;
-      if (loaderBar) loaderBar.style.width = '100%';
-      if (loaderPercent) loaderPercent.textContent = '100%';
-      setTimeout(() => {
-        pageLoader.classList.add('is-done');
-        setTimeout(() => pageLoader.remove(), 520);
-      }, 180);
+      if (dismissed) return;
+      dismissed = true;
+      pageLoader.classList.add('is-done');
+      setTimeout(() => pageLoader.remove(), 320);
     };
 
-    const tick = setInterval(() => {
-      pct = Math.min(92, pct + Math.floor(Math.random() * 18) + 8);
-      if (loaderBar) loaderBar.style.width = `${pct}%`;
-      if (loaderPercent) loaderPercent.textContent = `${pct}%`;
-      if (pct >= 92) clearInterval(tick);
-    }, 90);
-
     window.addEventListener('load', () => {
-      clearInterval(tick);
-      finishLoader();
+      setTimeout(finishLoader, 120);
     }, { once: true });
 
-    // Safety fallback so loader never blocks
-    setTimeout(() => {
-      clearInterval(tick);
-      finishLoader();
-    }, 1100);
+    // Fast fallback so skeleton never lingers
+    setTimeout(finishLoader, 550);
   }
 
   // 1. Ensure Light Theme Only (Dark Mode Removed)

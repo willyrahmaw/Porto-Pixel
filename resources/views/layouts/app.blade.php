@@ -93,48 +93,53 @@
 </head>
 <body class="font-sans bg-[#faf7f0] text-zinc-950 selection:bg-rose-600 selection:text-white overflow-x-hidden">
 
-  <!-- FULL-SCREEN NEO-PIXEL EDITORIAL LOADING SCREEN -->
+  <!-- SKELETON LOADING SCREEN (HERO-SHAPED, SOLID SHIMMER WITHOUT GRADIENTS) -->
   <div
     id="page-loader"
-    class="fixed inset-0 z-[200] bg-[#faf7f0] flex flex-col items-center justify-between py-10 sm:py-14 px-6 sm:px-12 transition-all duration-500 overflow-hidden"
+    class="fixed inset-0 z-[200] bg-[#faf7f0] flex flex-col items-center justify-between pt-8 sm:pt-12 px-5 transition-opacity duration-300 overflow-hidden"
     aria-hidden="true"
   >
-    <!-- Subtle Dot Matrix -->
-    <div class="absolute inset-0 bg-editorial-grid pointer-events-none opacity-60"></div>
+    <!-- Top Skeleton Headline + CTA Pills -->
+    <div class="w-full max-w-3xl mx-auto flex flex-col items-center animate-pulse">
+      <div class="h-10 sm:h-12 w-48 sm:w-64 rounded-xl bg-zinc-200 mb-3"></div>
+      <div class="h-11 sm:h-14 w-72 sm:w-[28rem] rounded-xl bg-zinc-200/90 mb-3"></div>
+      <div class="h-10 sm:h-12 w-56 sm:w-72 rounded-xl bg-zinc-200 mb-6"></div>
 
-    <!-- Top Status Bar -->
-    <div class="relative z-10 w-full max-w-6xl flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-zinc-500">
-      <span class="inline-flex items-center gap-2 text-rose-600">
-        <span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
-        <span>WILLY.DEV</span>
-      </span>
-      <span>// LOADING PORTFOLIO</span>
+      <div class="flex items-center justify-center gap-2.5">
+        <div class="h-11 w-40 rounded-full bg-rose-600/25"></div>
+        <div class="h-11 w-11 rounded-full bg-rose-600/25"></div>
+        <div class="hidden sm:block h-5 w-[1px] bg-zinc-200 mx-0.5"></div>
+        <div class="h-11 w-11 rounded-full bg-zinc-200"></div>
+        <div class="h-11 w-11 rounded-full bg-zinc-200"></div>
+        <div class="h-11 w-11 rounded-full bg-zinc-200"></div>
+      </div>
     </div>
 
-    <!-- Center Stage: Large Hopping Pixel Willy + Monumental Name -->
-    <div class="relative z-10 flex flex-col items-center text-center my-auto">
-      <img
-        src="{{ asset('assets/images/willy-pixel-cutout.png?v=2') }}"
-        alt="Willy Pixel Loader"
-        class="pixel-art-img w-40 h-40 sm:w-52 sm:h-52 object-contain object-bottom loader-pixel-hop mb-5 drop-shadow-[5px_5px_0_rgba(225,29,72,0.28)]"
-      />
-      <p class="font-display text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-zinc-950 leading-[0.9]">
-        WILLY RAHMA <span class="text-rose-600">WIJAYA</span>
-      </p>
-      <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-zinc-500 mt-3">
-        Full Stack Developer &bull; ML Enthusiast
-      </p>
+    <!-- Flanking Tech Stack Skeletons -->
+    <div class="hidden md:flex w-full max-w-7xl mx-auto justify-between px-6 lg:px-12 my-auto animate-pulse">
+      <div class="space-y-2.5">
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+        </div>
+        <div class="h-2.5 w-24 rounded bg-zinc-200"></div>
+      </div>
+      <div class="space-y-2.5 flex flex-col items-end">
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+          <div class="w-8 h-8 rounded-lg bg-zinc-200"></div>
+        </div>
+        <div class="h-2.5 w-24 rounded bg-zinc-200"></div>
+      </div>
     </div>
 
-    <!-- Bottom Full-Width Editorial Progress Bar -->
-    <div class="relative z-10 w-full max-w-6xl">
-      <div class="flex items-end justify-between mb-2.5 font-mono text-xs font-bold uppercase tracking-widest">
-        <span class="text-zinc-500">Readying Pixels &amp; Assets</span>
-        <span id="loader-percent" class="font-display text-3xl sm:text-4xl text-rose-600 leading-none">0%</span>
-      </div>
-      <div class="w-full h-3 rounded-full bg-zinc-200 overflow-hidden">
-        <div id="loader-bar" class="h-full bg-rose-600 transition-all duration-150" style="width: 12%;"></div>
-      </div>
+    <!-- Bottom-Center Portrait Silhouette Skeleton -->
+    <div class="w-full flex justify-center items-end animate-pulse">
+      <div class="w-[78vw] max-w-[360px] sm:max-w-[440px] lg:max-w-[520px] h-[38vh] sm:h-[44vh] rounded-t-[4rem] bg-zinc-200/80"></div>
     </div>
   </div>
 
