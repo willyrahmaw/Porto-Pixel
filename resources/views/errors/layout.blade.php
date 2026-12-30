@@ -46,9 +46,9 @@
         @yield('code')
       </span>
       <img
-        src="{{ asset('assets/images/willy-pixel-cutout.png?v=2') }}"
-        alt="Willy Pixel"
-        class="pixel-art-img w-24 h-24 sm:w-32 sm:h-32 object-contain object-bottom -ml-6 sm:-ml-8 drop-shadow-[4px_4px_0_rgba(9,9,11,0.18)]"
+        src="@yield('image', asset('assets/images/willy-pixel-error.png'))"
+        alt="Willy Pixel Error"
+        class="pixel-art-img w-28 h-28 sm:w-36 sm:h-36 object-contain object-bottom -ml-6 sm:-ml-8 drop-shadow-[4px_4px_0_rgba(9,9,11,0.18)]"
       />
     </div>
 
