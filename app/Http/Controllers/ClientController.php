@@ -25,6 +25,11 @@ class ClientController extends Controller
         return view('pages.klien', compact('clients', 'testimonials'));
     }
 
+    public function createTestimonial(): View
+    {
+        return view('pages.kirim-testimoni');
+    }
+
     public function storeTestimonial(Request $request): RedirectResponse
     {
         $data = $request->validate([
@@ -41,6 +46,6 @@ class ClientController extends Controller
 
         Testimonial::create($data);
 
-        return redirect(url('/#klien'))->with('testimonial_status', 'Terima kasih! Testimoni Anda berhasil dikirim.');
+        return redirect()->route('testimoni.create.public')->with('testimonial_status', 'Terima kasih! Testimoni Anda berhasil dikirim dan kini tampil di portofolio.');
     }
 }

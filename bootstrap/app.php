@@ -17,10 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
-            if ($request->is('testimoni')) {
-                return redirect(url('/#klien'))
+            if ($request->is('kirim-testimoni')) {
+                return redirect()->route('testimoni.create.public')
                     ->withInput()
-                    ->with('testimonial_error', 'Batas pengiriman tercapai (maks. 1x request per menit). Silakan coba lagi nanti.');
+                    ->with('testimonial_error', 'Mohon tunggu sebentar sebelum mengirim testimoni berikutnya.');
             }
         });
 
