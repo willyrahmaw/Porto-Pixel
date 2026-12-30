@@ -28,7 +28,7 @@
       @csrf
       <div>
         <label class="block font-mono text-xs font-bold uppercase mb-1.5">Email</label>
-        <input type="email" name="email" value="{{ old('email', 'admin@willy.dev') }}" required class="w-full px-4 py-3 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
+        <input type="email" name="email" value="{{ old('email') }}" placeholder="email@domain.com" required autocomplete="email" class="w-full px-4 py-3 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
       </div>
       <div>
         <label class="block font-mono text-xs font-bold uppercase mb-1.5">Password</label>

@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AboutController as AdminAboutController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ClientController as AdminClientController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
 use App\Http\Controllers\Admin\SeoController as AdminSeoController;
 use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
@@ -48,7 +49,9 @@ Route::get('/kontak', [ContactController::class, 'index'])->name('kontak');
 
 // Admin Auth Routes
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.login');
-Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.post');
+Route::post('/admin/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1')
+    ->name('admin.login.post');
 Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
 // Admin Modular Portal (Protected)
@@ -60,6 +63,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/seo', [AdminSeoController::class, 'edit'])->name('seo.edit');
     Route::put('/seo', [AdminSeoController::class, 'update'])->name('seo.update');
+
+    Route::get('/akun', [AdminProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/akun', [AdminProfileController::class, 'update'])->name('profile.update');
+    Route::put('/akun/password', [AdminProfileController::class, 'updatePassword'])->name('profile.password');
 
     Route::get('/tentang', [AdminAboutController::class, 'edit'])->name('about.edit');
     Route::put('/tentang', [AdminAboutController::class, 'update'])->name('about.update');

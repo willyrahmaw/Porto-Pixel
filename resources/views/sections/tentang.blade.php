@@ -25,12 +25,9 @@
         <span class="text-rose-600 dark:text-rose-500">{{ $about->heading_accent }}</span>
       </h2>
 
-      @php
-        $allowedTags = '<b><strong><i><em><u><br><p><span><a>';
-      @endphp
       <div class="space-y-5 text-base sm:text-lg lg:text-xl text-zinc-600 leading-relaxed max-w-3xl mx-auto mb-12 [&_strong]:text-zinc-950 [&_strong]:font-bold [&_b]:text-zinc-950 [&_b]:font-bold [&_a]:text-rose-600 [&_a]:underline">
-        <p>{!! strip_tags($about->bio_paragraph_1, $allowedTags) !!}</p>
-        <p>{!! strip_tags($about->bio_paragraph_2, $allowedTags) !!}</p>
+        <p>{!! \App\Support\HtmlSanitizer::cleanAbout($about->bio_paragraph_1) !!}</p>
+        <p>{!! \App\Support\HtmlSanitizer::cleanAbout($about->bio_paragraph_2) !!}</p>
       </div>
 
       @php

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(SecurityHeaders::class);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -21,6 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
                 return redirect()->route('testimoni.create.public')
                     ->withInput()
                     ->with('testimonial_error', 'Mohon tunggu sebentar sebelum mengirim testimoni berikutnya.');
+            }
+            if ($request->is('admin/login')) {
+                return redirect()->route('admin.login')
+                    ->withInput($request->only('email'))
+                    ->withErrors(['email' => 'Terlalu banyak percobaan login. Silakan tunggu 1 menit.']);
             }
         });
 

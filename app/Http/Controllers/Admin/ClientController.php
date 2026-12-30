@@ -23,7 +23,7 @@ class ClientController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'icon_class' => ['nullable', 'string', 'max:100'],
-            'logo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'sort_order' => ['required', 'integer', 'min:0'],
         ]);
 
@@ -45,7 +45,7 @@ class ClientController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'icon_class' => ['nullable', 'string', 'max:100'],
-            'logo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:2048'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'sort_order' => ['required', 'integer', 'min:0'],
         ]);
 
