@@ -48,7 +48,7 @@
       <img
         src="@yield('image', asset('assets/images/willy-pixel-error.png'))"
         alt="Willy Pixel Error"
-        class="pixel-art-img w-28 h-28 sm:w-36 sm:h-36 object-contain object-bottom -ml-6 sm:-ml-8 drop-shadow-[4px_4px_0_rgba(9,9,11,0.18)]"
+        class="pixel-art-img w-40 h-40 sm:w-52 sm:h-52 lg:w-60 lg:h-60 object-contain object-bottom -ml-4 sm:-ml-6 drop-shadow-[5px_5px_0_rgba(9,9,11,0.18)]"
       />
     </div>
 
