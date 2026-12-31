@@ -108,7 +108,6 @@ class ProjectController extends Controller
             'slug' => ['nullable', 'string', 'max:200', 'unique:projects,slug,' . $ignoreId],
             'category' => ['required', 'in:webapp,company,landing'],
             'badge_label' => ['required', 'string', 'max:100'],
-            'summary' => ['required', 'string'],
             'description' => ['required', 'string'],
             'tech_stack' => ['required', 'string'],
             'demo_url' => ['nullable', 'string', 'max:255'],
@@ -121,6 +120,7 @@ class ProjectController extends Controller
 
         unset($data['images']);
         $data['slug'] = $data['slug'] ?: Str::slug($data['title']);
+        $data['summary'] = Str::limit(trim(strip_tags($data['description'])), 165);
         $data['tech_stack'] = array_values(array_filter(array_map('trim', explode(',', $data['tech_stack']))));
         $data['is_published'] = $request->boolean('is_published');
 

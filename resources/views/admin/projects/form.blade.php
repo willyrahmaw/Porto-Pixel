@@ -47,13 +47,8 @@
     </div>
 
     <div>
-      <label class="block font-mono text-xs font-bold uppercase mb-1.5">Ringkasan (Card)</label>
-      <textarea name="summary" rows="2" required class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm">{{ old('summary', $project->summary) }}</textarea>
-    </div>
-
-    <div>
-      <label class="block font-mono text-xs font-bold uppercase mb-1.5">Deskripsi Lengkap (Modal &amp; Detail)</label>
-      <textarea name="description" rows="3" required class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm">{{ old('description', $project->description) }}</textarea>
+      <label class="block font-mono text-xs font-bold uppercase mb-1.5">Deskripsi Proyek (Ringkasan Card dibuat otomatis)</label>
+      <textarea name="description" rows="4" required class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm">{{ old('description', $project->description) }}</textarea>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
