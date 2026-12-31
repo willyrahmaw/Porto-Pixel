@@ -31,8 +31,8 @@ class BlockMaliciousIps
             abort(403, 'Akses IP Anda diblokir permanen.');
         }
 
-        // 2. Skip heuristic WAF for authenticated admin editing routes
-        if (Auth::check() && $request->is('admin*')) {
+        // 2. Skip heuristic WAF on admin routes (protected by auth middleware)
+        if ($request->is('admin', 'admin/*') && ! $request->is('admin/login')) {
             return $next($request);
         }
 
