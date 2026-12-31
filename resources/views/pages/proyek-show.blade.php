@@ -39,10 +39,20 @@
           <div class="mb-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
             <span class="block font-mono text-[11px] font-bold uppercase tracking-widest text-rose-600 mb-4">Galeri Tampilan Proyek ({{ $project->images->count() }})</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              @foreach($project->images as $img)
-                <a href="{{ asset('storage/' . $img->image_path) }}" target="_blank" rel="noopener noreferrer" class="group block rounded-xl border-2 border-zinc-200 overflow-hidden bg-zinc-50 hover:border-rose-600 transition">
+              @foreach($project->images as $idx => $img)
+                <button
+                  type="button"
+                  data-gallery-index="{{ $idx }}"
+                  data-gallery-src="{{ asset('storage/' . $img->image_path) }}"
+                  aria-label="Perbesar gambar {{ $idx + 1 }} dari {{ $project->title }}"
+                  class="gallery-thumb-btn group relative block w-full text-left rounded-xl border-2 border-zinc-200 overflow-hidden bg-zinc-50 hover:border-rose-600 transition cursor-zoom-in focus:outline-none focus:border-rose-600"
+                >
                   <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $project->title }}" class="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform duration-300" />
-                </a>
+                  <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/75 text-white font-mono text-[10px] font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity">
+                    <i class="fa-solid fa-expand"></i>
+                    <span>Perbesar</span>
+                  </span>
+                </button>
               @endforeach
             </div>
           </div>
@@ -70,4 +80,88 @@
       </div>
     </div>
   </section>
+
+  @if($project->images->isNotEmpty())
+    <div id="project-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-zinc-950/90 backdrop-blur-sm p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Galeri Foto Proyek">
+      <button id="lightbox-close" type="button" aria-label="Tutup modal" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-11 h-11 rounded-xl bg-white text-zinc-950 border-2 border-zinc-950 shadow-[3px_3px_0_0_#e11d48] hover:bg-rose-600 hover:text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      @if($project->images->count() > 1)
+        <button id="lightbox-prev" type="button" aria-label="Gambar sebelumnya" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-xl bg-white text-zinc-950 border-2 border-zinc-950 shadow-[3px_3px_0_0_#e11d48] hover:bg-rose-600 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="lightbox-next" type="button" aria-label="Gambar berikutnya" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-xl bg-white text-zinc-950 border-2 border-zinc-950 shadow-[3px_3px_0_0_#e11d48] hover:bg-rose-600 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      @endif
+
+      <div id="lightbox-stage" class="relative max-w-5xl w-full flex flex-col items-center justify-center">
+        <img id="lightbox-img" src="" alt="{{ $project->title }}" class="max-h-[82vh] max-w-full w-auto rounded-2xl border-2 border-white/20 shadow-2xl object-contain bg-zinc-900 select-none" />
+        <div class="mt-3 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-white/15 font-mono text-xs font-bold text-white">
+          <span class="truncate max-w-[220px] sm:max-w-md">{{ $project->title }}</span>
+          <span class="text-rose-400" id="lightbox-counter">1 / {{ $project->images->count() }}</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const modal = document.getElementById('project-lightbox');
+        const imgEl = document.getElementById('lightbox-img');
+        const counterEl = document.getElementById('lightbox-counter');
+        const closeBtn = document.getElementById('lightbox-close');
+        const prevBtn = document.getElementById('lightbox-prev');
+        const nextBtn = document.getElementById('lightbox-next');
+        const thumbs = Array.from(document.querySelectorAll('.gallery-thumb-btn'));
+
+        if (!modal || !imgEl || !thumbs.length) return;
+
+        const sources = thumbs.map((btn) => btn.getAttribute('data-gallery-src'));
+        let current = 0;
+
+        function render() {
+          imgEl.src = sources[current];
+          if (counterEl) {
+            counterEl.textContent = (current + 1) + ' / ' + sources.length;
+          }
+        }
+
+        function openAt(index) {
+          current = (index + sources.length) % sources.length;
+          render();
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        thumbs.forEach((btn, idx) => {
+          btn.addEventListener('click', () => openAt(idx));
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); openAt(current - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); openAt(current + 1); });
+
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target.id === 'lightbox-stage') {
+            closeModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (modal.classList.contains('hidden')) return;
+          if (e.key === 'Escape') closeModal();
+          else if (e.key === 'ArrowLeft' && sources.length > 1) openAt(current - 1);
+          else if (e.key === 'ArrowRight' && sources.length > 1) openAt(current + 1);
+        });
+      })();
+    </script>
+  @endif
 @endsection
