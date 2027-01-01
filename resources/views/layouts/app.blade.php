@@ -84,7 +84,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Custom Neo-Pixel Editorial Styles -->
-  <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" />
+  <link rel="stylesheet" href="{{ asset('assets/css/style.css?v=2') }}" />
 
   <!-- Preload Critical Hero Images for Instant First Paint -->
   <link rel="preload" as="image" href="{{ asset('assets/images/hero-bg-pixel.jpg') }}" fetchpriority="high" />
@@ -92,6 +92,9 @@
   <link rel="preload" as="image" href="{{ asset('assets/images/willy-real-cutout.png?v=2') }}" />
 </head>
 <body class="font-sans bg-[#faf7f0] text-zinc-950 selection:bg-rose-600 selection:text-white overflow-x-hidden">
+
+  <!-- TOP PIXEL SCROLL PROGRESS BAR -->
+  <div id="scroll-progress" class="fixed top-0 left-0 z-[150] h-[3px] w-0 bg-rose-600 pointer-events-none transition-[width] duration-75" aria-hidden="true"></div>
 
   <!-- SKELETON LOADING SCREEN (HERO-SHAPED, SOLID SHIMMER WITHOUT GRADIENTS) -->
   <div
@@ -152,6 +155,27 @@
   @include('partials.footer')
 
   <script src="{{ asset('assets/js/main.js') }}"></script>
+  <script>
+    (function () {
+      const bar = document.getElementById('scroll-progress');
+      if (!bar) return;
+      let ticking = false;
+      function updateBar() {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct.toFixed(2) + '%';
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateBar);
+        }
+      }, { passive: true });
+      updateBar();
+    })();
+  </script>
   @stack('scripts')
 </body>
 </html>
