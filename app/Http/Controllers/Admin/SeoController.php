@@ -8,6 +8,7 @@ use App\Support\SitemapGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class SeoController extends Controller
@@ -25,7 +26,7 @@ class SeoController extends Controller
             'seo_title' => ['required', 'string', 'max:160'],
             'seo_description' => ['required', 'string', 'max:320'],
             'seo_keywords' => ['nullable', 'string', 'max:1000'],
-            'seo_robots' => ['required', 'in:index, follow,noindex, nofollow,index, nofollow,noindex, follow'],
+            'seo_robots' => ['required', Rule::in(['index, follow', 'noindex, nofollow', 'index, nofollow', 'noindex, follow'])],
             'seo_google_verification' => ['nullable', 'string', 'max:255'],
             'seo_head_tags' => ['nullable', 'string', 'max:4000'],
             'seo_og_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
