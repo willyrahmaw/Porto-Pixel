@@ -94,6 +94,11 @@
           <a href="https://wa.me/{{ $siteSettings->whatsapp_number }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-rose-600/20 dark:border-white/15 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:bg-rose-600 hover:text-white hover:border-transparent hover:-translate-y-1 transition-all shadow-sm">
             <i class="fa-brands fa-whatsapp text-base"></i>
           </a>
+          @if(!empty($siteSettings->whatsapp_number_2))
+            <a href="https://wa.me/{{ $siteSettings->whatsapp_number_2 }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2" title="WhatsApp 2" class="w-10 h-10 rounded-full bg-white/85 dark:bg-zinc-900/85 border border-rose-600/20 dark:border-white/15 flex items-center justify-center text-zinc-800 dark:text-zinc-200 hover:bg-rose-600 hover:text-white hover:border-transparent hover:-translate-y-1 transition-all shadow-sm">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+            </a>
+          @endif
         </div>
       </div>
 

@@ -26,6 +26,7 @@ class SettingController extends Controller
             'hero_location' => ['required', 'string', 'max:120'],
             'marquee_items' => ['nullable', 'string', 'max:500'],
             'whatsapp_number' => ['required', 'string', 'max:30'],
+            'whatsapp_number_2' => ['nullable', 'string', 'max:30'],
             'contact_email' => ['required', 'email', 'max:150'],
             'github_url' => ['required', 'url', 'max:255'],
             'instagram_url' => ['required', 'url', 'max:255'],

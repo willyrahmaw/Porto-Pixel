@@ -13,6 +13,7 @@ class SiteSetting extends Model
         'hero_location',
         'marquee_items',
         'whatsapp_number',
+        'whatsapp_number_2',
         'contact_email',
         'github_url',
         'instagram_url',

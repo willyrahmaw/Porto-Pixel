@@ -81,6 +81,26 @@
               <i class="fa-solid fa-arrow-up-right-from-square text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
             </a>
 
+            @if(!empty($siteSettings->whatsapp_number_2))
+              <a
+                href="https://wa.me/{{ $siteSettings->whatsapp_number_2 }}?text=Halo%20Willy%2C%20saya%20ingin%20konsultasi%20mengenai%20website."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-4 p-5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-zinc-950 border-2 border-emerald-500/60 hover:border-emerald-400 shadow-[4px_4px_0_0_rgba(16,185,129,0.25)] hover:shadow-[6px_6px_0_0_#10b981] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <div class="flex items-center gap-4">
+                  <span class="w-11 h-11 rounded-lg bg-emerald-500/20 group-hover:bg-zinc-950/15 flex items-center justify-center shrink-0">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                  </span>
+                  <div class="text-left">
+                    <span class="block font-display text-2xl uppercase tracking-wide leading-none">WhatsApp 2</span>
+                    <span class="block font-mono text-[11px] font-bold uppercase tracking-wider opacity-80 mt-1">{{ tr('Nomor Alternatif') }}</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+              </a>
+            @endif
+
             <a
               href="mailto:{{ $siteSettings->contact_email }}?subject=Konsultasi%20Website%20-%20Willy%20Rahma%20Wijaya"
               class="group flex items-center justify-between gap-4 p-5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white border-2 border-rose-500 shadow-[4px_4px_0_0_rgba(225,29,72,0.4)] hover:shadow-[6px_6px_0_0_#e11d48] hover:-translate-y-0.5 transition-all duration-200"

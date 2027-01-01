@@ -39,10 +39,14 @@
       <input type="text" name="marquee_items" value="{{ old('marquee_items', implode(', ', $setting->marquee_items ?? ['WILLY RAHMA WIJAYA', 'CREATIVE WEB DEVELOPER', 'FRONTEND ARCHITECTURE', 'INTERACTIVE UI / UX', 'HIGH PERFORMANCE WEB'])) }}" required class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div>
-        <label class="block font-mono text-xs font-bold uppercase mb-1.5">WhatsApp (628...)</label>
+        <label class="block font-mono text-xs font-bold uppercase mb-1.5">WhatsApp 1 (628...)</label>
         <input type="text" name="whatsapp_number" value="{{ old('whatsapp_number', $setting->whatsapp_number) }}" required class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
+      </div>
+      <div>
+        <label class="block font-mono text-xs font-bold uppercase mb-1.5">WhatsApp 2 (628... Opsional)</label>
+        <input type="text" name="whatsapp_number_2" value="{{ old('whatsapp_number_2', $setting->whatsapp_number_2) }}" placeholder="628..." class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-200 focus:border-rose-600 focus:outline-none text-sm" />
       </div>
       <div>
         <label class="block font-mono text-xs font-bold uppercase mb-1.5">Email Kontak</label>
