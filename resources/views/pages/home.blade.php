@@ -206,7 +206,7 @@
   </div>
 
   @include('sections.tentang')
-  @include('sections.proyek')
+  @include('sections.proyek', ['limit' => 5])
   @include('sections.keahlian')
   @include('sections.jasa')
   @include('sections.cara-kerja')

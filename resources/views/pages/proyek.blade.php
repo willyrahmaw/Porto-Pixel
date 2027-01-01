@@ -4,6 +4,6 @@
 
 @section('content')
   <div class="pt-12">
-    @include('sections.proyek')
+    @include('sections.proyek', ['isFullPage' => true])
   </div>
 @endsection

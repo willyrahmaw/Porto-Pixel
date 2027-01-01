@@ -14,6 +14,13 @@
     </div>
 
     <div class="max-w-7xl mx-auto relative z-10">
+      @if(!empty($isFullPage))
+        <a href="{{ url('/#proyek') }}" class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-zinc-700 hover:text-rose-600 mb-6 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>{{ tr('Kembali ke Beranda') }}</span>
+        </a>
+      @endif
+
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-on-scroll">
         <div>
           <div class="inline-flex items-center gap-3 mb-4">
@@ -46,9 +53,10 @@
             'cyan' => ['panel' => 'bg-cyan-600', 'badge_bg' => 'bg-cyan-500/10 border-cyan-500/20 text-cyan-600 dark:text-cyan-400', 'hover' => 'group-hover:text-cyan-600 dark:group-hover:text-cyan-400', 'btn' => 'hover:bg-cyan-600 dark:hover:bg-cyan-500'],
             'emerald' => ['panel' => 'bg-emerald-600', 'badge_bg' => 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400', 'hover' => 'group-hover:text-emerald-600 dark:group-hover:text-emerald-400', 'btn' => 'hover:bg-emerald-600 dark:hover:bg-emerald-500'],
           ];
+          $displayProjects = isset($limit) ? $projects->take($limit) : $projects;
         @endphp
 
-        @foreach($projects as $idx => $project)
+        @foreach($displayProjects as $idx => $project)
           @php
             $accent = $accentMap[$project->accent_color] ?? $accentMap['rose'];
             $stackTop = 6.25 + ($idx * 1.25);
@@ -139,6 +147,18 @@
           </article>
         @endforeach
       </div>
+
+      @if(isset($limit) && $projects->count() > $limit)
+        <div class="mt-10 flex justify-center">
+          <a
+            href="{{ route('proyek') }}"
+            class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-zinc-950 hover:bg-rose-600 text-white font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wider border-2 border-zinc-950 shadow-[5px_5px_0_0_#e11d48] hover:shadow-[6px_6px_0_0_#09090b] hover:-translate-y-0.5 transition-all"
+          >
+            <span>{{ tr('Lihat Semua Proyek') }} (+{{ $projects->count() - $limit }})</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      @endif
     </div>
   </section>
 
