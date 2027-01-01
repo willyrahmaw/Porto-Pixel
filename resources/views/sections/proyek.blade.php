@@ -45,7 +45,7 @@
         </div>
       </div>
 
-      <div id="projects-grid" class="relative space-y-8 lg:space-y-12 pb-6">
+      <div id="projects-grid" class="relative {{ !empty($isFullPage) ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-6' : 'space-y-8 lg:space-y-12 pb-6' }}">
         @php
           $accentMap = [
             'rose' => ['panel' => 'bg-rose-600', 'badge_bg' => 'bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400', 'hover' => 'group-hover:text-rose-600 dark:group-hover:text-rose-400', 'btn' => 'hover:bg-rose-600 dark:hover:bg-rose-500'],
@@ -61,7 +61,82 @@
             $accent = $accentMap[$project->accent_color] ?? $accentMap['rose'];
             $stackTop = 6.25 + ($idx * 1.25);
             $stackTopMobile = 5.25 + ($idx * 0.75);
+            $numLabel = str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT);
           @endphp
+
+          @if(!empty($isFullPage))
+            <article
+              class="project-card pixel-card group rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 overflow-hidden flex flex-col justify-between"
+              data-category="{{ $project->category }}"
+              data-title="{{ $project->title }}"
+              data-tag="{{ $project->badge_label }}"
+              data-desc="{{ $project->description }}"
+              data-tech="{{ implode(', ', $project->tech_stack ?? []) }}"
+              data-demo="{{ $project->demo_url === '#kontak' ? route('kontak') : ($project->demo_url ?: route('kontak')) }}"
+              data-repo="{{ $project->repo_url ?: $siteSettings->github_url }}"
+            >
+              <a href="{{ route('proyek.show', $project->slug) }}" class="relative {{ $accent['panel'] }} h-44 flex items-center justify-center overflow-hidden p-4">
+                @if($project->images->isNotEmpty())
+                  <img src="{{ asset('storage/' . $project->images->first()->image_path) }}" alt="{{ $project->title }}" class="w-full h-full object-cover rounded-xl border border-white/25 group-hover:scale-[1.03] transition-transform duration-300" />
+                @else
+                  <div class="w-full h-full rounded-xl bg-white/10 backdrop-blur-md border border-white/20 p-4 flex flex-col justify-between">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-rose-200"></span>
+                      <span class="w-2 h-2 rounded-full bg-amber-200"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-200"></span>
+                      <span class="ml-auto font-mono text-[10px] text-white/75 uppercase truncate max-w-[140px]">{{ $project->slug }}</span>
+                    </div>
+                    <div class="space-y-2">
+                      <div class="h-2.5 w-3/4 rounded bg-white/35"></div>
+                      <div class="h-2 w-1/2 rounded bg-white/20"></div>
+                    </div>
+                  </div>
+                @endif
+              </a>
+
+              <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="px-2.5 py-0.5 rounded-full border font-mono text-[10px] font-bold uppercase tracking-wider {{ $accent['badge_bg'] }}">
+                      {{ $project->badge_label }}
+                    </span>
+                    <span class="font-mono text-xs text-zinc-400">{{ $numLabel }}</span>
+                  </div>
+                  <h3 class="font-display text-2xl uppercase tracking-tight text-zinc-950 mb-2 {{ $accent['hover'] }} transition line-clamp-2">
+                    <a href="{{ route('proyek.show', $project->slug) }}">{{ tr($project->title) }}</a>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed mb-4 line-clamp-3">
+                    {{ tr($project->summary) }}
+                  </p>
+                </div>
+
+                <div>
+                  @php $stackList = $project->tech_stack ?? []; @endphp
+                  <div class="flex flex-wrap gap-1.5 mb-4">
+                    @foreach(array_slice($stackList, 0, 4) as $tech)
+                      <span class="px-2.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">{{ $tech }}</span>
+                    @endforeach
+                    @if(count($stackList) > 4)
+                      <span class="px-2 py-0.5 rounded-md bg-zinc-100 font-mono text-[11px] font-semibold text-zinc-500">+{{ count($stackList) - 4 }}</span>
+                    @endif
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" class="open-project-modal inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-950 text-white text-[11px] font-extrabold uppercase tracking-wider {{ $accent['btn'] }} transition">
+                      <span>{{ tr('Detail') }}</span>
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </button>
+                    <a href="{{ route('proyek.show', $project->slug) }}" class="px-3.5 py-2 rounded-xl border border-zinc-200 font-mono text-[11px] font-bold uppercase text-zinc-700 hover:border-rose-500 transition">
+                      {{ tr('Buka') }}
+                    </a>
+                    <a href="{{ $project->repo_url ?: $siteSettings->github_url }}" target="_blank" rel="noopener noreferrer" class="ml-auto w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:bg-zinc-950 hover:text-white transition" aria-label="GitHub">
+                      <i class="fa-brands fa-github text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          @else
           <article
             style="--stack-top: {{ $stackTop }}rem; --stack-top-mobile: {{ $stackTopMobile }}rem; z-index: {{ ($idx + 1) * 10 }};"
             class="project-card stack-card pixel-card group rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12"
@@ -79,7 +154,7 @@
                   <span class="px-3 py-1 rounded-full border font-mono text-[11px] font-bold uppercase tracking-wider {{ $accent['badge_bg'] }}">
                     {{ $project->badge_label }}
                   </span>
-                  <span class="font-mono text-xs text-zinc-400">0{{ $idx + 1 }}</span>
+                  <span class="font-mono text-xs text-zinc-400">{{ $numLabel }}</span>
                 </div>
                 <h3 class="font-display text-3xl sm:text-4xl uppercase tracking-tight text-zinc-950 mb-3 {{ $accent['hover'] }} transition">
                   <a href="{{ route('proyek.show', $project->slug) }}">{{ tr($project->title) }}</a>
@@ -145,6 +220,7 @@
               @endif
             </div>
           </article>
+          @endif
         @endforeach
       </div>
 
