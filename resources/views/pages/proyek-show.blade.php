@@ -45,7 +45,7 @@
                   data-gallery-index="{{ $idx }}"
                   data-gallery-src="{{ asset('storage/' . $img->image_path) }}"
                   aria-label="Perbesar gambar {{ $idx + 1 }} dari {{ $project->title }}"
-                  class="gallery-thumb-btn group relative block w-full text-left rounded-xl border-2 border-zinc-200 overflow-hidden bg-zinc-50 hover:border-rose-600 transition cursor-zoom-in focus:outline-none focus:border-rose-600"
+                  class="gallery-thumb-btn {{ $idx >= 4 ? 'hidden gallery-extra-item' : 'block' }} group relative w-full text-left rounded-xl border-2 border-zinc-200 overflow-hidden bg-zinc-50 hover:border-rose-600 transition cursor-zoom-in focus:outline-none focus:border-rose-600"
                 >
                   <img src="{{ asset('storage/' . $img->image_path) }}" alt="{{ $project->title }}" class="w-full h-56 object-cover group-hover:scale-[1.03] transition-transform duration-300" />
                   <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-950/75 text-white font-mono text-[10px] font-bold uppercase opacity-0 group-hover:opacity-100 transition-opacity">
@@ -55,6 +55,21 @@
                 </button>
               @endforeach
             </div>
+
+            @if($project->images->count() > 4)
+              <div class="mt-4 flex justify-center">
+                <button
+                  id="gallery-toggle-btn"
+                  type="button"
+                  data-extra-count="{{ $project->images->count() - 4 }}"
+                  aria-expanded="false"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border-2 border-zinc-950 bg-white hover:bg-rose-600 hover:text-white hover:border-rose-600 font-mono text-xs font-bold uppercase tracking-wider text-zinc-950 shadow-[3px_3px_0_0_#18181b] transition"
+                >
+                  <i id="gallery-toggle-icon" class="fa-solid fa-chevron-down"></i>
+                  <span id="gallery-toggle-label">Tampilkan Semua (+{{ $project->images->count() - 4 }} Foto)</span>
+                </button>
+              </div>
+            @endif
           </div>
         @endif
 
@@ -161,6 +176,33 @@
           else if (e.key === 'ArrowLeft' && sources.length > 1) openAt(current - 1);
           else if (e.key === 'ArrowRight' && sources.length > 1) openAt(current + 1);
         });
+
+        const toggleBtn = document.getElementById('gallery-toggle-btn');
+        const toggleLabel = document.getElementById('gallery-toggle-label');
+        const toggleIcon = document.getElementById('gallery-toggle-icon');
+        const extraItems = Array.from(document.querySelectorAll('.gallery-extra-item'));
+
+        if (toggleBtn && extraItems.length) {
+          const extraCount = toggleBtn.getAttribute('data-extra-count') || extraItems.length;
+          let expanded = false;
+
+          toggleBtn.addEventListener('click', () => {
+            expanded = !expanded;
+            extraItems.forEach((item) => {
+              item.classList.toggle('hidden', !expanded);
+              item.classList.toggle('block', expanded);
+            });
+            toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+            if (toggleLabel) {
+              toggleLabel.textContent = expanded
+                ? 'Ringkas Galeri'
+                : 'Tampilkan Semua (+' + extraCount + ' Foto)';
+            }
+            if (toggleIcon) {
+              toggleIcon.className = expanded ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+            }
+          });
+        }
       })();
     </script>
   @endif
